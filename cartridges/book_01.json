@@ -1,0 +1,2553 @@
+{
+  "bookId": "book_01",
+  "yearNumber": 1,
+  "title": "Harry Potter and the Sorcerer's Stone",
+  "shortTitle": "Sorcerer's Stone",
+  "subtitle": "Year 1 • Game Boy Color RPG",
+  "synopsis": "Rescued from the Dursleys on his eleventh birthday, Harry Potter enters Hogwarts School of Witchcraft and Wizardry—mastering charms, flying on a broomstick, and braving subterranean challenges to protect the Sorcerer's Stone from Lord Voldemort.",
+  "cartridgeColor": "#9e2430",
+  "labelAccent": "#eab308",
+  "startingMap": "privet_drive_cupboard",
+  "startingX": 2,
+  "startingY": 5,
+  "enableFolioCarryover": false,
+  "sramKey": "hp_gbc_sram_v1.book_01",
+  "startingInventory": {
+    "wiggenweld_potion": 3,
+    "chocolate_frog": 2,
+    "pepperup_potion": 1
+  },
+  "startingSpells": {
+    "informous": 1,
+    "flipendo": 1,
+    "vermillious": 1
+  },
+  "startingCards": [
+    "card_agrippa",
+    "card_ptolemy",
+    "card_circe"
+  ],
+  "startingEquipment": {
+    "robe": "winter_cloak"
+  },
+  "introScenes": [
+    {
+      "id": "b1_intro_1",
+      "sceneArt": "privet_owls",
+      "headline": "NO. 4 PRIVET DRIVE",
+      "caption": "Hundreds of Hogwarts letters whirl down the chimney as Harry turns eleven..."
+    },
+    {
+      "id": "b1_intro_2",
+      "sceneArt": "hogwarts_express",
+      "headline": "PLATFORM 9 3/4",
+      "caption": "Aboard the scarlet Hogwarts Express, Harry befriends Ron Weasley and Hermione Granger."
+    },
+    {
+      "id": "b1_intro_3",
+      "sceneArt": "hogwarts_night",
+      "headline": "HOGWARTS CASTLE",
+      "caption": "Beyond the third-floor trapdoor lies the legendary Sorcerer's Stone!"
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "id": "b1_ch1",
+      "title": "Ch.1: The Boy Who Lived & Diagon Alley",
+      "objectiveSummary": "Meet Hagrid, visit Ollivanders & Eeylops, and ride the Gringotts Cart to Vault 713.",
+      "safeHubMapId": "diagon_alley",
+      "safeHubX": 6,
+      "safeHubY": 8,
+      "defaultPartyIds": [
+        "harry"
+      ],
+      "defaultGuestId": "hagrid"
+    },
+    {
+      "number": 2,
+      "id": "b1_ch2",
+      "title": "Ch.2: The Sorting & First Lessons",
+      "objectiveSummary": "Learn Wingardium Leviosa in Charms and dive on your broom to recover Neville's Remembrall!",
+      "safeHubMapId": "hogwarts_entrance_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 3,
+      "id": "b1_ch3",
+      "title": "Ch.3: Midnight Duel & Halloween Troll",
+      "objectiveSummary": "Sneak past Filch on the 3rd Floor, then defeat the Mountain Troll in the Girls' Lavatory!",
+      "safeHubMapId": "hogwarts_entrance_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 4,
+      "id": "b1_ch4",
+      "title": "Ch.4: Quidditch & The Mirror of Erised",
+      "objectiveSummary": "Catch the Snitch vs. Slytherin and sneak through the Restricted Section under the Cloak!",
+      "safeHubMapId": "hogwarts_entrance_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 5,
+      "id": "b1_ch5",
+      "title": "Ch.5: Norbert & The Forbidden Forest",
+      "objectiveSummary": "Escort Norbert's crate and survive night detention in the Forbidden Forest!",
+      "safeHubMapId": "hogwarts_entrance_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 6,
+      "id": "b1_ch6",
+      "title": "Ch.6: Through the Trapdoor",
+      "objectiveSummary": "Lull Fluffy, brave Devil's Snare, Winged Keys & Wizard's Chess, and face Quirrell!",
+      "safeHubMapId": "hogwarts_entrance_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    }
+  ],
+  "maps": {
+    "privet_drive_cupboard": {
+      "id": "privet_drive_cupboard",
+      "name": "Privet Drive & Hut",
+      "chapterNumber": 1,
+      "theme": "cupboard",
+      "width": 12,
+      "height": 10,
+      "grid": [
+        "############",
+        "#B..=..#...#",
+        "#......#...#",
+        "#..,,,.....#",
+        "#..,,,.###.#",
+        "#......#...#",
+        "#..=.......#",
+        "#..........#",
+        "#####,,#####",
+        "############"
+      ],
+      "portals": [
+        {
+          "x": 5,
+          "y": 8,
+          "targetMap": "diagon_alley",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "To Diagon Alley",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_met_hagrid",
+          "lockedMessage": "Uncle Vernon locked the door! Talk to Hagrid by the fireplace first."
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "targetMap": "diagon_alley",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "To Diagon Alley",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_met_hagrid",
+          "lockedMessage": "Talk to Rubeus Hagrid first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_vernon",
+          "name": "Uncle Vernon",
+          "x": 4,
+          "y": 2,
+          "robeColor": "#4b5563",
+          "hairColor": "#9ca3af",
+          "dialogue": [
+            "\"No post on Sundays, boy! Not one single owl letter will enter this house!\"",
+            "A booming knock rattles the door at midnight..."
+          ]
+        },
+        {
+          "id": "npc_hagrid_hut",
+          "name": "Rubeus Hagrid",
+          "x": 9,
+          "y": 6,
+          "robeColor": "#5c3c24",
+          "hairColor": "#1f1712",
+          "dialogue": [
+            "\"Yer a wizard, Harry! An' a thumpin' good'un once yeh've been trained up a bit!\"",
+            "Hagrid hands you your Hogwarts Acceptance Letter and joins as your Guest protector!",
+            "\"C'mon, let's head out the door ter Diagon Alley an' Gringotts!\""
+          ],
+          "afterFlagDialogue": [
+            "\"Step through the south doorway, Harry — Diagon Alley awaits!\""
+          ],
+          "setsFlag": "b1_met_hagrid",
+          "guestOverride": "hagrid",
+          "grantsCardId": "card_paracelsus"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_c1",
+          "x": 2,
+          "y": 1,
+          "kind": "dresser",
+          "label": "Cupboard Dresser",
+          "rewardType": "card",
+          "rewardId": "card_cliodna"
+        },
+        {
+          "id": "b1_c2",
+          "x": 9,
+          "y": 2,
+          "kind": "chest",
+          "label": "Birthday Parcel",
+          "rewardType": "sickles",
+          "rewardAmount": 25
+        }
+      ],
+      "encounterPool": [
+        "giant_rat"
+      ],
+      "cloudCount": 1
+    },
+    "diagon_alley": {
+      "id": "diagon_alley",
+      "name": "Diagon Alley",
+      "chapterNumber": 1,
+      "theme": "alley",
+      "width": 14,
+      "height": 11,
+      "grid": [
+        "##############",
+        "#..=..,,..=..#",
+        "#.....,,.....#",
+        "###.######.###",
+        "#.....,,.....#",
+        "#..B..,,..B..#",
+        "#.....,,.....#",
+        "###.######.###",
+        "#.....,,.....#",
+        "#..=..,,..=..#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 6,
+          "y": 9,
+          "targetMap": "privet_drive_cupboard",
+          "targetX": 5,
+          "targetY": 7,
+          "label": "Hut-on-the-Rock",
+          "showQuestionMark": false
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "targetMap": "gringotts_vaults",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Gringotts Bank",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_got_wand",
+          "lockedMessage": "Visit Mr. Ollivander on the west shopfront to choose your wand first!"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "targetMap": "gringotts_vaults",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Gringotts Bank",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_got_wand",
+          "lockedMessage": "Visit Mr. Ollivander first to get your Holly & Phoenix Feather wand!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_ollivander",
+          "name": "Mr. Ollivander",
+          "x": 2,
+          "y": 4,
+          "robeColor": "#374151",
+          "hairColor": "#e5e7eb",
+          "dialogue": [
+            "\"Curious... very curious! Eleven inches, supple Holly, and a single Phoenix feather.\"",
+            "Golden sparks shower the shop! Equipped 11\" Holly Wand (+8 ATK) and learned Lumos!"
+          ],
+          "afterFlagDialogue": [
+            "\"The wand chooses the wizard, Mr. Potter. Head north into Gringotts!\""
+          ],
+          "setsFlag": "b1_got_wand",
+          "grantsItemId": "holly_wand",
+          "grantsSpellId": "lumos",
+          "grantsSpellTier": 1
+        },
+        {
+          "id": "npc_eeylops",
+          "name": "Eeylops Keeper",
+          "x": 11,
+          "y": 4,
+          "robeColor": "#7c2d12",
+          "hairColor": "#fcd34d",
+          "sideQuestTitle": "Hedwig's Owl Post",
+          "dialogue": [
+            "SIDE QUEST — Hedwig's Owl Post: You deliver Hagrid's supply note!",
+            "\"Hagrid already paid for this snowy owl — Hedwig is yours! Take this Dumbledore Gold Card too!\""
+          ],
+          "afterFlagDialogue": [
+            "\"Hedwig hoots happily on your shoulder!\""
+          ],
+          "setsFlag": "b1_hedwig_quest",
+          "grantsCardId": "card_dumbledore"
+        },
+        {
+          "id": "npc_tom_innkeeper",
+          "name": "Tom (Leaky Cauldron)",
+          "x": 11,
+          "y": 8,
+          "robeColor": "#6b4423",
+          "hairColor": "#d1d5db",
+          "healsParty": true,
+          "dialogue": [
+            "\"Welcome back to The Leaky Cauldron, Mr. Potter! Rest up — HP & MP fully restored!\""
+          ]
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_da_1",
+          "x": 2,
+          "y": 2,
+          "kind": "bookshelf",
+          "label": "Flourish & Blotts Shelf",
+          "rewardType": "item",
+          "rewardId": "book_spells_g1"
+        },
+        {
+          "id": "b1_da_2",
+          "x": 11,
+          "y": 2,
+          "kind": "chest",
+          "label": "Apothecary Chest",
+          "rewardType": "item",
+          "rewardId": "wiggenweld_potion",
+          "rewardAmount": 2
+        },
+        {
+          "id": "b1_da_3",
+          "x": 2,
+          "y": 8,
+          "kind": "wall_hole",
+          "label": "Loose Cobblestone",
+          "rewardType": "card",
+          "rewardId": "card_wendelin"
+        }
+      ],
+      "encounterPool": [
+        "giant_rat",
+        "garden_gnome"
+      ],
+      "cloudCount": 2
+    },
+    "gringotts_vaults": {
+      "id": "gringotts_vaults",
+      "name": "Gringotts Vault 713",
+      "chapterNumber": 1,
+      "theme": "vault",
+      "width": 13,
+      "height": 10,
+      "grid": [
+        "#############",
+        "#..T..,,..T.#",
+        "#.....,,....#",
+        "#..=..,,..=.#",
+        "#.....,,....#",
+        "#..T..,,..T.#",
+        "#.....,,....#",
+        "#...........#",
+        "#####,,,#####",
+        "#############"
+      ],
+      "portals": [
+        {
+          "x": 6,
+          "y": 8,
+          "targetMap": "diagon_alley",
+          "targetX": 6,
+          "targetY": 2,
+          "label": "Diagon Alley",
+          "showQuestionMark": false
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "targetMap": "hogwarts_entrance_hall",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Board Hogwarts Express (Ch.2)",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_vault_done",
+          "lockedMessage": "Speak to Griphook to ride the Gringotts Vault Cart to Vault 713 first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_griphook",
+          "name": "Griphook",
+          "x": 5,
+          "y": 4,
+          "robeColor": "#1f2937",
+          "hairColor": "#9ca3af",
+          "dialogue": [
+            "\"Cling tight, wizard! Track switches ahead down to Vault 687 and Vault 713!\"",
+            "Launching Story Minigame: GRINGOTTS VAULT CART!"
+          ],
+          "afterFlagDialogue": [
+            "\"Hagrid tucked the grubby little Vault 713 package into his coat. All aboard for Hogwarts at the north exit!\""
+          ],
+          "startsMinigameId": "gringotts_cart",
+          "minigameWinFlag": "b1_vault_done",
+          "advancesToChapter": 2,
+          "partyOverride": [
+            "harry",
+            "ron",
+            "hermione"
+          ],
+          "guestOverride": null
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_gv_1",
+          "x": 2,
+          "y": 2,
+          "kind": "chest",
+          "label": "Potter Trust Pouch",
+          "rewardType": "sickles",
+          "rewardAmount": 60
+        },
+        {
+          "id": "b1_gv_2",
+          "x": 10,
+          "y": 2,
+          "kind": "dueling_chest",
+          "label": "Goblin Spell Chest",
+          "rewardType": "spell",
+          "rewardId": "flipendo",
+          "spellTier": 2
+        }
+      ],
+      "encounterPool": [
+        "giant_rat",
+        "fire_crab"
+      ],
+      "cloudCount": 2
+    },
+    "hogwarts_entrance_hall": {
+      "id": "hogwarts_entrance_hall",
+      "name": "Hogwarts Entrance Hall",
+      "chapterNumber": 2,
+      "theme": "castle",
+      "width": 15,
+      "height": 12,
+      "grid": [
+        "###############",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#..=..,,,..=..#",
+        "#.............#",
+        "#.###########.#",
+        "#.....,,,.....#",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#.............#",
+        "######,,,######",
+        "###############"
+      ],
+      "portals": [
+        {
+          "x": 7,
+          "y": 10,
+          "targetMap": "gringotts_vaults",
+          "targetX": 6,
+          "targetY": 2,
+          "label": "Station Gate",
+          "showQuestionMark": false
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "targetMap": "hogwarts_grounds",
+          "targetX": 10,
+          "targetY": 5,
+          "label": "Classrooms & Pitch",
+          "showQuestionMark": true
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "targetMap": "third_floor_corridor",
+          "targetX": 2,
+          "targetY": 6,
+          "label": "3rd Floor & Lavatory",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_remembrall_won",
+          "lockedMessage": "Complete Charms & Madam Hooch's Flying Lesson via the west door first!"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "targetMap": "quidditch_pitch",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Upper Castle & Quidditch",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_troll_defeated",
+          "lockedMessage": "Rescue Hermione from the Halloween Mountain Troll (east wing) first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_pomfrey_b1",
+          "name": "Madam Pomfrey",
+          "x": 4,
+          "y": 3,
+          "robeColor": "#f3f4f6",
+          "hairColor": "#9ca3af",
+          "healsParty": true,
+          "dialogue": [
+            "\"Poppy Pomfrey here! Drink this Wiggenweld draught — Harry, Ron & Hermione are back at 100% HP and MP!\""
+          ]
+        },
+        {
+          "id": "npc_flitwick_b1",
+          "name": "Prof. Flitwick",
+          "x": 10,
+          "y": 3,
+          "robeColor": "#1e3a8a",
+          "hairColor": "#e5e7eb",
+          "dialogue": [
+            "\"Welcome to Gryffindor! Remember: Swish and flick! Wingardium Leviosa!\"",
+            "Your party learned Wingardium Leviosa & Verdimillious!"
+          ],
+          "afterFlagDialogue": [
+            "\"Splendid wandwork! Try Wingardium Leviosa if you ever face a club-wielding brute!\""
+          ],
+          "setsFlag": "b1_charms_learned",
+          "grantsSpellId": "wingardium_leviosa",
+          "grantsSpellTier": 1
+        },
+        {
+          "id": "npc_peeves_b1",
+          "name": "Peeves the Poltergeist",
+          "x": 11,
+          "y": 8,
+          "robeColor": "#7c3aed",
+          "hairColor": "#f59e0b",
+          "sideQuestTitle": "Peeves's Prank Trove",
+          "dialogue": [
+            "SIDE QUEST — Peeves's Prank Trove: \"Hehehe! Iggy Potter caught me!\"",
+            "Peeves drops stolen Cauldron Cakes and a Rare Godric Gryffindor Card!"
+          ],
+          "afterFlagDialogue": [
+            "\"Zooming off! Watch out for Filch's cat!\""
+          ],
+          "setsFlag": "b1_peeves_done",
+          "grantsItemId": "cauldron_cake",
+          "grantsItemQty": 2,
+          "grantsCardId": "card_gryffindor"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_eh_1",
+          "x": 2,
+          "y": 2,
+          "kind": "dueling_chest",
+          "label": "House Hourglass Chest",
+          "rewardType": "spell",
+          "rewardId": "verdimillious",
+          "spellTier": 1
+        },
+        {
+          "id": "b1_eh_2",
+          "x": 12,
+          "y": 2,
+          "kind": "chest",
+          "label": "Prefect Supply Trunk",
+          "rewardType": "card",
+          "rewardId": "card_gwenog"
+        }
+      ],
+      "encounterPool": [
+        "garden_gnome",
+        "fire_crab"
+      ],
+      "cloudCount": 2
+    },
+    "hogwarts_grounds": {
+      "id": "hogwarts_grounds",
+      "name": "Hogwarts Flying Lawn",
+      "chapterNumber": 2,
+      "theme": "pitch",
+      "width": 13,
+      "height": 10,
+      "grid": [
+        "#############",
+        "#..T.....T..#",
+        "#...........#",
+        "#...,,,,,...#",
+        "#...,,,,,...#",
+        "#...,,,,,...#",
+        "#...........#",
+        "#..T.....T..#",
+        "#...........#",
+        "#############"
+      ],
+      "portals": [
+        {
+          "x": 11,
+          "y": 5,
+          "targetMap": "hogwarts_entrance_hall",
+          "targetX": 2,
+          "targetY": 4,
+          "label": "Entrance Hall",
+          "showQuestionMark": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_hooch_draco",
+          "name": "Madam Hooch & Draco",
+          "x": 5,
+          "y": 4,
+          "robeColor": "#065f46",
+          "hairColor": "#fde047",
+          "dialogue": [
+            "Draco Malfoy rockets into the sky and hurls Neville's Remembrall toward the castle towers!",
+            "Harry mounts his broomstick — launching REMEMBRALL BROOM DIVE!"
+          ],
+          "afterFlagDialogue": [
+            "McGonagall beams: \"Never in all my time at Hogwarts! You're the new Gryffindor Seeker, Potter! Head to the 3rd-Floor Corridor!\""
+          ],
+          "startsMinigameId": "remembrall_dive",
+          "minigameWinFlag": "b1_remembrall_won",
+          "advancesToChapter": 3,
+          "grantsCardId": "card_roderick"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_hg_1",
+          "x": 2,
+          "y": 8,
+          "kind": "chest",
+          "label": "Broom Shed Chest",
+          "rewardType": "item",
+          "rewardId": "dragonhide_boots"
+        },
+        {
+          "id": "b1_hg_2",
+          "x": 10,
+          "y": 2,
+          "kind": "wall_hole",
+          "label": "Hollow Lawn Tree",
+          "rewardType": "card",
+          "rewardId": "card_joscelind"
+        }
+      ],
+      "encounterPool": [
+        "garden_gnome",
+        "fire_crab"
+      ],
+      "cloudCount": 2
+    },
+    "third_floor_corridor": {
+      "id": "third_floor_corridor",
+      "name": "3rd Floor & Lavatory",
+      "chapterNumber": 3,
+      "theme": "lavatory",
+      "width": 14,
+      "height": 10,
+      "grid": [
+        "##############",
+        "#..T..#...~..#",
+        "#.....#......#",
+        "#..=..#...~..#",
+        "#.....###.####",
+        "#............#",
+        "#..,,,.......#",
+        "#..,,,....T..#",
+        "#............#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 1,
+          "y": 6,
+          "targetMap": "hogwarts_entrance_hall",
+          "targetX": 12,
+          "targetY": 4,
+          "label": "Entrance Hall",
+          "showQuestionMark": true
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "targetMap": "trapdoor_chambers",
+          "targetX": 2,
+          "targetY": 5,
+          "label": "Fluffy's Trapdoor (Ch.6)",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_forest_cleared",
+          "lockedMessage": "Fluffy's three heads snarl fiercely! Return in Chapter 6 once you have Hagrid's Wooden Flute!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_filch_stealth",
+          "name": "Argus Filch Patrol",
+          "x": 4,
+          "y": 3,
+          "robeColor": "#451a03",
+          "hairColor": "#9ca3af",
+          "dialogue": [
+            "\"Students out of bed in the Trophy Room! Sniff 'em out, my sweet Mrs. Norris!\"",
+            "Evade the caretaker's lantern in FILCH NIGHT STEALTH!"
+          ],
+          "afterFlagDialogue": [
+            "\"You slipped past Filch and spotted Fluffy guarding the trapdoor!\""
+          ],
+          "startsMinigameId": "filch_stealth",
+          "minigameWinFlag": "b1_filch_evaded"
+        },
+        {
+          "id": "npc_mountain_troll",
+          "name": "Mountain Troll",
+          "x": 10,
+          "y": 2,
+          "robeColor": "#4d7c0f",
+          "hairColor": "#365314",
+          "hideIfFlag": "b1_troll_defeated",
+          "dialogue": [
+            "HALLOWEEN EMERGENCY! A twelve-foot Mountain Troll corners Hermione in the Girls' Lavatory!",
+            "TIP: Use Wingardium Leviosa to drop its own club onto its head!"
+          ],
+          "startsBossEnemyIds": [
+            "mountain_troll"
+          ],
+          "bossDefeatFlag": "b1_troll_defeated",
+          "advancesToChapter": 4,
+          "grantsSpellId": "wingardium_leviosa",
+          "grantsSpellTier": 2
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_tf_1",
+          "x": 2,
+          "y": 1,
+          "kind": "dueling_chest",
+          "label": "Trophy Case Chest",
+          "rewardType": "spell",
+          "rewardId": "incendio",
+          "spellTier": 1
+        },
+        {
+          "id": "b1_tf_2",
+          "x": 8,
+          "y": 2,
+          "kind": "chest",
+          "label": "Lavatory Pipe Stash",
+          "rewardType": "item",
+          "rewardId": "mega_wiggenweld",
+          "rewardAmount": 2
+        }
+      ],
+      "encounterPool": [
+        "giant_rat",
+        "armored_suit"
+      ],
+      "cloudCount": 2
+    },
+    "quidditch_pitch": {
+      "id": "quidditch_pitch",
+      "name": "Quidditch & Library",
+      "chapterNumber": 4,
+      "theme": "library",
+      "width": 14,
+      "height": 11,
+      "grid": [
+        "##############",
+        "#..B..#...B..#",
+        "#.....#......#",
+        "#..B..#...=..#",
+        "#.....###.####",
+        "#.....,,,....#",
+        "#..T..,,,.T..#",
+        "#.....,,,....#",
+        "#............#",
+        "######,,######",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 6,
+          "y": 9,
+          "targetMap": "hogwarts_entrance_hall",
+          "targetX": 7,
+          "targetY": 2,
+          "label": "Entrance Hall",
+          "showQuestionMark": false
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "targetMap": "forbidden_forest",
+          "targetX": 2,
+          "targetY": 5,
+          "label": "Forbidden Forest (Ch.5)",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_mirror_seen",
+          "lockedMessage": "Win the Quidditch match and sneak through the Restricted Section first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_oliver_wood",
+          "name": "Oliver Wood",
+          "x": 4,
+          "y": 6,
+          "robeColor": "#991b1b",
+          "hairColor": "#78350f",
+          "dialogue": [
+            "\"Time for Gryffindor vs. Slytherin, Harry! Watch out — someone is jinxing your broom!\"",
+            "Launching QUIDDITCH SLYTHERIN MATCH!"
+          ],
+          "afterFlagDialogue": [
+            "\"What a dive! Gryffindor wins 170 to 60! Take this Bowman Wright Card!\""
+          ],
+          "startsMinigameId": "quidditch_b1",
+          "minigameWinFlag": "b1_quidditch_won",
+          "grantsCardId": "card_bowman"
+        },
+        {
+          "id": "npc_flamel_tome",
+          "name": "Restricted Section",
+          "x": 10,
+          "y": 2,
+          "robeColor": "#1e1b4b",
+          "hairColor": "#fbbf24",
+          "requiredFlag": "b1_quidditch_won",
+          "sideQuestTitle": "Nicolas Flamel Research",
+          "dialogue": [
+            "Wearing your father's Invisibility Cloak, you creep into the Restricted Section and gaze into the Mirror of Erised...",
+            "Launching INVISIBILITY CLOAK LIBRARY SNEAK!"
+          ],
+          "afterFlagDialogue": [
+            "Hermione gasps: \"Nicolas Flamel is the maker of the Sorcerer's Stone! Now Hagrid needs us by the Forbidden Forest!\""
+          ],
+          "startsMinigameId": "cloak_library",
+          "minigameWinFlag": "b1_mirror_seen",
+          "advancesToChapter": 5,
+          "grantsItemId": "invisibility_cloak",
+          "grantsCardId": "card_flamel"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_qp_1",
+          "x": 3,
+          "y": 2,
+          "kind": "bookshelf",
+          "label": "Ancient Alchemy Folio",
+          "rewardType": "item",
+          "rewardId": "book_incendio"
+        },
+        {
+          "id": "b1_qp_2",
+          "x": 5,
+          "y": 2,
+          "kind": "chest",
+          "label": "Christmas Parcel",
+          "rewardType": "card",
+          "rewardId": "card_ravenclaw"
+        }
+      ],
+      "encounterPool": [
+        "armored_suit",
+        "fire_crab"
+      ],
+      "cloudCount": 2
+    },
+    "forbidden_forest": {
+      "id": "forbidden_forest",
+      "name": "Forbidden Forest",
+      "chapterNumber": 5,
+      "theme": "forest",
+      "width": 14,
+      "height": 10,
+      "grid": [
+        "##############",
+        "#..T....T...T#",
+        "#....,,......#",
+        "#.T..,,..T...#",
+        "#....,,......#",
+        "#.......,,...#",
+        "#.T.....,,..T#",
+        "#.......,,...#",
+        "#............#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 1,
+          "y": 5,
+          "targetMap": "quidditch_pitch",
+          "targetX": 11,
+          "targetY": 6,
+          "label": "Castle Grounds",
+          "showQuestionMark": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_firenze",
+          "name": "Firenze the Centaur",
+          "x": 5,
+          "y": 3,
+          "robeColor": "#92400e",
+          "hairColor": "#fef3c7",
+          "healsParty": true,
+          "dialogue": [
+            "\"Mars is bright tonight, Harry Potter. Norbert is safely away, and my herbs restore your party's strength.\"",
+            "\"Beware the hooded shadow ahead drinking silver unicorn blood!\""
+          ]
+        },
+        {
+          "id": "npc_shadow_wraith",
+          "name": "Cloaked Shadow Wraith",
+          "x": 11,
+          "y": 4,
+          "robeColor": "#111827",
+          "hairColor": "#dc2626",
+          "hideIfFlag": "b1_forest_cleared",
+          "dialogue": [
+            "A freezing, hooded figure slithers up from a fallen unicorn in the moonlight, hissing with Voldemort's voice!"
+          ],
+          "startsBossEnemyIds": [
+            "shadow_wraith"
+          ],
+          "bossDefeatFlag": "b1_forest_cleared",
+          "advancesToChapter": 6,
+          "grantsCardId": "card_hufflepuff",
+          "grantsItemId": "book_curses"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_ff_1",
+          "x": 3,
+          "y": 8,
+          "kind": "chest",
+          "label": "Hagrid's Wooden Flute Chest",
+          "rewardType": "item",
+          "rewardId": "phoenix_draught"
+        },
+        {
+          "id": "b1_ff_2",
+          "x": 10,
+          "y": 8,
+          "kind": "dueling_chest",
+          "label": "Centaur Starlight Chest",
+          "rewardType": "spell",
+          "rewardId": "lumos",
+          "spellTier": 3
+        }
+      ],
+      "encounterPool": [
+        "forest_spider",
+        "venomous_tentacula"
+      ],
+      "cloudCount": 3
+    },
+    "trapdoor_chambers": {
+      "id": "trapdoor_chambers",
+      "name": "Trapdoor Gauntlet",
+      "chapterNumber": 6,
+      "theme": "chamber",
+      "width": 15,
+      "height": 11,
+      "grid": [
+        "###############",
+        "#..T..#...=..##",
+        "#.....#......##",
+        "#.....#...T..##",
+        "###.###.#######",
+        "#.............#",
+        "#..,,,...,,,..#",
+        "#..,,,...,,,..#",
+        "#.............#",
+        "#######,#######",
+        "###############"
+      ],
+      "portals": [
+        {
+          "x": 1,
+          "y": 5,
+          "targetMap": "third_floor_corridor",
+          "targetX": 11,
+          "targetY": 8,
+          "label": "3rd Floor",
+          "showQuestionMark": false
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "targetMap": "mirror_final_chamber",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Mirror Sanctum (Final)",
+          "showQuestionMark": true,
+          "requiredFlag": "b1_chess_queen_beaten",
+          "lockedMessage": "Clear Fluffy's Lullaby, Devil's Snare, Winged Keys, and McGonagall's Chess Queen first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_fluffy_statue",
+          "name": "Fluffy's Trapdoor",
+          "x": 3,
+          "y": 2,
+          "robeColor": "#78350f",
+          "hairColor": "#451a03",
+          "dialogue": [
+            "You raise Hagrid's wooden flute to lull Fluffy's three snarling heads to sleep!",
+            "Launching FLUFFY'S FLUTE LULLABY!"
+          ],
+          "afterFlagDialogue": [
+            "Fluffy snores peacefully beside the open trapdoor."
+          ],
+          "startsMinigameId": "fluffy_flute",
+          "minigameWinFlag": "b1_fluffy_asleep"
+        },
+        {
+          "id": "npc_devils_snare",
+          "name": "Devil's Snare",
+          "x": 5,
+          "y": 7,
+          "robeColor": "#14532d",
+          "hairColor": "#22c55e",
+          "requiredFlag": "b1_fluffy_asleep",
+          "hideIfFlag": "b1_snare_beaten",
+          "dialogue": [
+            "Tendrils of Devil's Snare coil around your ankles! Hermione shouts: \"It hates fire and sunlight — cast Incendio or Lumos!\""
+          ],
+          "startsBossEnemyIds": [
+            "devils_snare"
+          ],
+          "bossDefeatFlag": "b1_snare_beaten"
+        },
+        {
+          "id": "npc_winged_keys",
+          "name": "Enchanted Broom & Keys",
+          "x": 9,
+          "y": 2,
+          "robeColor": "#ca8a04",
+          "hairColor": "#fef08a",
+          "requiredFlag": "b1_snare_beaten",
+          "dialogue": [
+            "Hundreds of glittering winged keys dart near the vaulted ceiling! Catch the large silver key with the crumpled blue wing!"
+          ],
+          "afterFlagDialogue": [
+            "The heavy oak door to the Giant Chessboard is unlocked!"
+          ],
+          "startsMinigameId": "winged_key",
+          "minigameWinFlag": "b1_key_caught"
+        },
+        {
+          "id": "npc_chess_queen",
+          "name": "Black Marble Queen",
+          "x": 11,
+          "y": 7,
+          "robeColor": "#1f2937",
+          "hairColor": "#f8fafc",
+          "requiredFlag": "b1_key_caught",
+          "hideIfFlag": "b1_chess_queen_beaten",
+          "dialogue": [
+            "Ron steps forward bravely across McGonagall's life-sized chessboard! Shatter the Black Chess Queen!"
+          ],
+          "startsBossEnemyIds": [
+            "black_chess_queen"
+          ],
+          "bossDefeatFlag": "b1_chess_queen_beaten",
+          "partyOverride": [
+            "harry"
+          ],
+          "grantsCardId": "card_merlin"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_tc_1",
+          "x": 12,
+          "y": 2,
+          "kind": "chest",
+          "label": "Snape's Potion Riddle Vial",
+          "rewardType": "item",
+          "rewardId": "mega_wiggenweld",
+          "rewardAmount": 3
+        },
+        {
+          "id": "b1_tc_2",
+          "x": 2,
+          "y": 8,
+          "kind": "dueling_chest",
+          "label": "Archmage Chest",
+          "rewardType": "spell",
+          "rewardId": "petrificus_totalus",
+          "spellTier": 2
+        }
+      ],
+      "encounterPool": [
+        "armored_suit",
+        "venomous_tentacula"
+      ],
+      "cloudCount": 2
+    },
+    "mirror_final_chamber": {
+      "id": "mirror_final_chamber",
+      "name": "Mirror of Erised Sanctum",
+      "chapterNumber": 6,
+      "theme": "chamber",
+      "width": 13,
+      "height": 10,
+      "grid": [
+        "#############",
+        "#..T..,,..T.#",
+        "#.....,,....#",
+        "#..T..,,..T.#",
+        "#.....,,....#",
+        "#.....,,....#",
+        "#..T..,,..T.#",
+        "#.....,,....#",
+        "#####,,,#####",
+        "#############"
+      ],
+      "portals": [
+        {
+          "x": 6,
+          "y": 8,
+          "targetMap": "trapdoor_chambers",
+          "targetX": 7,
+          "targetY": 8,
+          "label": "Back to Chess Hall",
+          "showQuestionMark": false
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_quirrell_voldemort",
+          "name": "Quirrell & Voldemort",
+          "x": 6,
+          "y": 2,
+          "robeColor": "#581c87",
+          "hairColor": "#d8b4fe",
+          "hideIfFlag": "b1_campaign_complete",
+          "dialogue": [
+            "\"There is no good and evil, Harry Potter... only power! Give me the Sorcerer's Stone from your pocket!\"",
+            "FINAL BOSS DUEL: Professor Quirrell & Lord Voldemort (520 HP)! Unleash Flipendo Tria and Folio Triplicus Combos!"
+          ],
+          "startsBossEnemyIds": [
+            "quirrell_voldemort"
+          ],
+          "bossDefeatFlag": "b1_campaign_complete",
+          "partyOverride": [
+            "harry",
+            "ron",
+            "hermione"
+          ],
+          "grantsCardId": "card_slytherin"
+        },
+        {
+          "id": "npc_dumbledore_ending",
+          "name": "Albus Dumbledore",
+          "x": 6,
+          "y": 3,
+          "robeColor": "#4338ca",
+          "hairColor": "#f8fafc",
+          "requiredFlag": "b1_campaign_complete",
+          "healsParty": true,
+          "dialogue": [
+            "CONGRATULATIONS! You protected the Sorcerer's Stone and won the House Cup for Gryffindor!",
+            "SAVE YOUR GAME now so all your Folio Magi Wizard Cards carry over into Book 2: The Chamber of Secrets!",
+            "You can also replay all 8 Minigames on Easy, Medium & Hard from the Main Menu!"
+          ]
+        }
+      ],
+      "containers": [
+        {
+          "id": "b1_mf_1",
+          "x": 2,
+          "y": 5,
+          "kind": "chest",
+          "label": "Mirror Pedestal Urn",
+          "rewardType": "item",
+          "rewardId": "pepperup_potion",
+          "rewardAmount": 3
+        }
+      ],
+      "encounterPool": [],
+      "cloudCount": 0
+    }
+  },
+  "partyMembers": {
+    "harry": {
+      "id": "harry",
+      "name": "Harry",
+      "role": "hero",
+      "robeColor": "#9e2430",
+      "hairColor": "#1b1a20",
+      "baseHp": 95,
+      "baseMp": 28,
+      "baseAtk": 16,
+      "baseDef": 12,
+      "baseSpd": 15,
+      "hpPerLevel": 18,
+      "mpPerLevel": 5,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "ron": {
+      "id": "ron",
+      "name": "Ron",
+      "role": "companion",
+      "robeColor": "#8d2b24",
+      "hairColor": "#d96226",
+      "baseHp": 105,
+      "baseMp": 22,
+      "baseAtk": 15,
+      "baseDef": 13,
+      "baseSpd": 12,
+      "hpPerLevel": 20,
+      "mpPerLevel": 4,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "hermione": {
+      "id": "hermione",
+      "name": "Hermione",
+      "role": "companion",
+      "robeColor": "#842538",
+      "hairColor": "#7a4928",
+      "baseHp": 86,
+      "baseMp": 36,
+      "baseAtk": 17,
+      "baseDef": 12,
+      "baseSpd": 16,
+      "hpPerLevel": 16,
+      "mpPerLevel": 6,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "hagrid": {
+      "id": "hagrid",
+      "name": "Hagrid",
+      "role": "guest",
+      "robeColor": "#5c3c24",
+      "hairColor": "#231915",
+      "baseHp": 220,
+      "baseMp": 20,
+      "baseAtk": 24,
+      "baseDef": 20,
+      "baseSpd": 10,
+      "hpPerLevel": 20,
+      "mpPerLevel": 2,
+      "atkPerLevel": 4,
+      "defPerLevel": 4,
+      "guestAssistName": "Pink Umbrella Thump",
+      "guestAssistDesc": "Hagrid swings his concealed oak wand-umbrella to protect Harry!",
+      "guestAssistPower": 30,
+      "guestAssistHeal": 12
+    },
+    "lockhart": {
+      "id": "lockhart",
+      "name": "Lockhart",
+      "role": "guest",
+      "robeColor": "#3a7ca5",
+      "hairColor": "#e8c55a",
+      "baseHp": 150,
+      "baseMp": 30,
+      "baseAtk": 12,
+      "baseDef": 12,
+      "baseSpd": 14,
+      "hpPerLevel": 10,
+      "mpPerLevel": 4,
+      "atkPerLevel": 2,
+      "defPerLevel": 2,
+      "guestAssistName": "Peskipiksi Pesternomi!",
+      "guestAssistDesc": "Lockhart flashes a dazzling smile and waves his wand dramatically!",
+      "guestAssistPower": 14,
+      "guestAssistHeal": 8
+    },
+    "fawkes": {
+      "id": "fawkes",
+      "name": "Fawkes",
+      "role": "guest",
+      "robeColor": "#d93829",
+      "hairColor": "#f4b93b",
+      "baseHp": 260,
+      "baseMp": 40,
+      "baseAtk": 32,
+      "baseDef": 24,
+      "baseSpd": 22,
+      "hpPerLevel": 20,
+      "mpPerLevel": 5,
+      "atkPerLevel": 5,
+      "defPerLevel": 4,
+      "guestAssistName": "Phoenix Tears & Talons",
+      "guestAssistDesc": "Fawkes blinds the serpent and sheds healing Phoenix Tears over Harry!",
+      "guestAssistPower": 48,
+      "guestAssistHeal": 42
+    }
+  },
+  "spells": {
+    "informous": {
+      "id": "informous",
+      "name": "Informous",
+      "element": "scan",
+      "mpCosts": [
+        0,
+        0,
+        0
+      ],
+      "powers": [
+        8,
+        12,
+        16
+      ],
+      "effect": "scan",
+      "description": "Logs enemy HP & elemental weaknesses into Folio Bruti (0 MP)."
+    },
+    "flipendo": {
+      "id": "flipendo",
+      "name": "Flipendo",
+      "element": "force",
+      "mpCosts": [
+        0,
+        5,
+        10
+      ],
+      "powers": [
+        22,
+        42,
+        74
+      ],
+      "description": "Knockback Jinx (Uno 0 MP / Duo 5 MP / Tria 10 MP). Reliable physical force."
+    },
+    "wingardium_leviosa": {
+      "id": "wingardium_leviosa",
+      "name": "Wingardium Leviosa",
+      "element": "levitate",
+      "mpCosts": [
+        4,
+        10,
+        18
+      ],
+      "powers": [
+        28,
+        52,
+        86
+      ],
+      "effect": "stun",
+      "description": "Levitation Charm — drops heavy clubs & objects onto large foes!"
+    },
+    "lumos": {
+      "id": "lumos",
+      "name": "Lumos",
+      "element": "light",
+      "mpCosts": [
+        4,
+        10,
+        20
+      ],
+      "powers": [
+        26,
+        50,
+        88
+      ],
+      "effect": "blind",
+      "description": "Wand-Lighting Charm — sears dark plants, shadows, and dungeon lurkers."
+    },
+    "vermillious": {
+      "id": "vermillious",
+      "name": "Vermillious",
+      "element": "fire",
+      "mpCosts": [
+        3,
+        8,
+        16
+      ],
+      "powers": [
+        26,
+        48,
+        80
+      ],
+      "description": "Red Sparks Jinx — fiery jet effective against beasts and spiders."
+    },
+    "verdimillious": {
+      "id": "verdimillious",
+      "name": "Verdimillious",
+      "element": "nature",
+      "mpCosts": [
+        6,
+        10,
+        18
+      ],
+      "powers": [
+        34,
+        56,
+        92
+      ],
+      "description": "Green Sparks Charm — electric-emerald burst strong vs magical pests."
+    },
+    "incendio": {
+      "id": "incendio",
+      "name": "Incendio",
+      "element": "fire",
+      "mpCosts": [
+        10,
+        20,
+        40
+      ],
+      "powers": [
+        48,
+        84,
+        138
+      ],
+      "description": "Fire-Making Spell — engulfs Devil's Snare, webs, and venomous plants!"
+    },
+    "petrificus_totalus": {
+      "id": "petrificus_totalus",
+      "name": "Petrificus Totalus",
+      "element": "ice_bind",
+      "mpCosts": [
+        20,
+        30,
+        40
+      ],
+      "powers": [
+        58,
+        92,
+        132
+      ],
+      "effect": "stun",
+      "description": "Full Body-Bind Curse — heavy damage with high chance to freeze target."
+    },
+    "mucus_adnauseam": {
+      "id": "mucus_adnauseam",
+      "name": "Mucus Adnauseam",
+      "element": "jinx",
+      "mpCosts": [
+        10,
+        20,
+        30
+      ],
+      "powers": [
+        42,
+        70,
+        105
+      ],
+      "effect": "weaken",
+      "description": "Curse of the Bogies — saps enemy strength and defense."
+    },
+    "skurge": {
+      "id": "skurge",
+      "name": "Skurge",
+      "element": "cleanse",
+      "mpCosts": [
+        6,
+        12,
+        18
+      ],
+      "powers": [
+        36,
+        62,
+        90
+      ],
+      "description": "Scouring Charm — dissolves sticky ectoplasm barriers and spectral slime."
+    },
+    "expelliarmus": {
+      "id": "expelliarmus",
+      "name": "Expelliarmus",
+      "element": "disarm",
+      "mpCosts": [
+        8,
+        16,
+        26
+      ],
+      "powers": [
+        46,
+        78,
+        118
+      ],
+      "effect": "weaken",
+      "description": "Disarming Charm — signature dueling spell against rival wizards!"
+    },
+    "fumos": {
+      "id": "fumos",
+      "name": "Fumos",
+      "element": "smoke",
+      "mpCosts": [
+        4,
+        20,
+        30
+      ],
+      "powers": [
+        20,
+        48,
+        72
+      ],
+      "effect": "shield",
+      "description": "Defensive Smoke-Screen — cloaks the party to reduce incoming damage."
+    }
+  },
+  "ronAbilities": [
+    {
+      "id": "scabbers_gnaw",
+      "name": "Gnaw",
+      "mpCost": 0,
+      "power": 24,
+      "effect": "damage",
+      "description": "Scabbers leaps forward for a sharp, armor-piercing bite (0 MP)."
+    },
+    {
+      "id": "scabbers_packrat",
+      "name": "Packrat",
+      "mpCost": 3,
+      "power": 28,
+      "effect": "steal_damage",
+      "description": "Scabbers scratches the foe and pilfers extra Sickles!"
+    },
+    {
+      "id": "scabbers_cheese",
+      "name": "Cut the Cheese",
+      "mpCost": 5,
+      "power": 22,
+      "effect": "debuff_def",
+      "description": "Pungent rat cloud lowers enemy Defense for the duel."
+    },
+    {
+      "id": "scabbers_ratnip",
+      "name": "Ratnip",
+      "mpCost": 6,
+      "power": 46,
+      "effect": "multi_bite",
+      "description": "Hyperactive three-hit Scabbers flurry!"
+    },
+    {
+      "id": "scabbers_plague",
+      "name": "Black Death",
+      "mpCost": 8,
+      "power": 58,
+      "effect": "poison",
+      "description": "Fierce venomous chomp dealing heavy rat damage."
+    }
+  ],
+  "hermioneAbilities": [
+    {
+      "id": "lecture_careful",
+      "name": "Be Careful!",
+      "mpCost": 6,
+      "power": 32,
+      "effect": "party_heal_def",
+      "description": "Heals all party members (+32 HP) and raises Defense."
+    },
+    {
+      "id": "lecture_wand",
+      "name": "Proper Wand Techniques",
+      "mpCost": 8,
+      "power": 0,
+      "effect": "boost_magic",
+      "description": "\"Swish and flick!\" Boosts the party's next spell & combo damage by 35%!"
+    },
+    {
+      "id": "lecture_more_careful",
+      "name": "Be Even More Careful!",
+      "mpCost": 10,
+      "power": 55,
+      "effect": "party_mp_shield",
+      "description": "Restores +55 HP and +8 MP across the entire party."
+    },
+    {
+      "id": "lecture_know_better",
+      "name": "You Should Know Better!",
+      "mpCost": 12,
+      "power": 54,
+      "effect": "stun_scold",
+      "description": "Stern Prefect-worthy scolding that damages and stuns the enemy!"
+    }
+  ],
+  "items": {
+    "wiggenweld_potion": {
+      "id": "wiggenweld_potion",
+      "name": "Wiggenweld Potion",
+      "category": "Potions",
+      "description": "Restores 50 HP to a party member.",
+      "healHp": 50,
+      "price": 12
+    },
+    "mega_wiggenweld": {
+      "id": "mega_wiggenweld",
+      "name": "Grand Wiggenweld",
+      "category": "Potions",
+      "description": "Restores 130 HP to a party member.",
+      "healHp": 130,
+      "price": 28
+    },
+    "pepperup_potion": {
+      "id": "pepperup_potion",
+      "name": "Pepperup Potion",
+      "category": "Potions",
+      "description": "Steaming draught that restores 20 MP.",
+      "healMp": 20,
+      "price": 15
+    },
+    "phoenix_draught": {
+      "id": "phoenix_draught",
+      "name": "Mandrake Restorative",
+      "category": "Potions",
+      "description": "Revives a fainted ally and restores 100 HP + 15 MP.",
+      "healHp": 100,
+      "healMp": 15,
+      "revive": true,
+      "price": 35
+    },
+    "chocolate_frog": {
+      "id": "chocolate_frog",
+      "name": "Chocolate Frog",
+      "category": "Candies",
+      "description": "Sweet spellbound treat restoring 35 HP and 8 MP.",
+      "healHp": 35,
+      "healMp": 8,
+      "price": 10
+    },
+    "bertie_beans": {
+      "id": "bertie_beans",
+      "name": "Bertie Bott's Beans",
+      "category": "Candies",
+      "description": "Every Flavour Beans! Restores 22 HP and 14 MP.",
+      "healHp": 22,
+      "healMp": 14,
+      "price": 10
+    },
+    "pumpkin_pasty": {
+      "id": "pumpkin_pasty",
+      "name": "Pumpkin Pasty",
+      "category": "Candies",
+      "description": "Trolley favorite restoring 65 HP.",
+      "healHp": 65,
+      "price": 14
+    },
+    "cauldron_cake": {
+      "id": "cauldron_cake",
+      "name": "Cauldron Cake",
+      "category": "Candies",
+      "description": "Rich magical cake restoring 45 HP and 12 MP.",
+      "healHp": 45,
+      "healMp": 12,
+      "price": 16
+    },
+    "book_spells_g1": {
+      "id": "book_spells_g1",
+      "name": "Book of Spells Gr.1",
+      "category": "Books",
+      "description": "Miranda Goshawk's tome. Upgrades Vermillious to Duo!",
+      "teachesSpellId": "vermillious",
+      "teachesSpellTier": 2
+    },
+    "book_curses": {
+      "id": "book_curses",
+      "name": "Curses & Counters",
+      "category": "Books",
+      "description": "Vindictus Viridian's guide. Upgrades Flipendo to Tria!",
+      "teachesSpellId": "flipendo",
+      "teachesSpellTier": 3
+    },
+    "katie_spellbook": {
+      "id": "katie_spellbook",
+      "name": "Katie Bell's Tome",
+      "category": "Books",
+      "description": "Unlocks Petrificus Totalus (Full Body-Bind)!",
+      "teachesSpellId": "petrificus_totalus",
+      "teachesSpellTier": 1
+    },
+    "book_incendio": {
+      "id": "book_incendio",
+      "name": "Pyromancy Folio",
+      "category": "Books",
+      "description": "Unlocks or upgrades Incendio fire magic!",
+      "teachesSpellId": "incendio",
+      "teachesSpellTier": 2
+    },
+    "holly_wand": {
+      "id": "holly_wand",
+      "name": "11\" Holly Wand",
+      "category": "Misc",
+      "description": "Phoenix feather core from Ollivanders (+8 ATK).",
+      "equipSlot": "wand",
+      "atkBonus": 8
+    },
+    "winter_cloak": {
+      "id": "winter_cloak",
+      "name": "Hogwarts Robes",
+      "category": "Misc",
+      "description": "Enchanted protective school robes (+8 DEF).",
+      "equipSlot": "robe",
+      "defBonus": 8
+    },
+    "dragonhide_boots": {
+      "id": "dragonhide_boots",
+      "name": "Dragonhide Boots",
+      "category": "Misc",
+      "description": "Sturdy dungeon boots (+5 DEF, +5 SPD).",
+      "equipSlot": "boots",
+      "defBonus": 5,
+      "spdBonus": 5
+    },
+    "invisibility_cloak": {
+      "id": "invisibility_cloak",
+      "name": "Invisibility Cloak",
+      "category": "Misc",
+      "description": "James Potter's silvery heirloom (+12 DEF, +6 SPD).",
+      "equipSlot": "accessory",
+      "defBonus": 12,
+      "spdBonus": 6
+    },
+    "gryffindor_sword": {
+      "id": "gryffindor_sword",
+      "name": "Sword of Gryffindor",
+      "category": "Misc",
+      "description": "Goblin-wrought silver blade (+28 ATK, slays the Basilisk!).",
+      "equipSlot": "wand",
+      "atkBonus": 28
+    }
+  },
+  "wizardCards": [
+    {
+      "id": "card_merlin",
+      "number": 1,
+      "name": "Merlin",
+      "title": "Prince of Enchanters",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 Max MP",
+      "lore": "Most famous wizard of all time; founder of the Order of Merlin."
+    },
+    {
+      "id": "card_gryffindor",
+      "number": 2,
+      "name": "Godric Gryffindor",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 ATK",
+      "lore": "famed duelist who prized courage and forged the ruby-hilted sword."
+    },
+    {
+      "id": "card_ravenclaw",
+      "number": 3,
+      "name": "Rowena Ravenclaw",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 Max MP",
+      "lore": "Brilliant witch famed for wit, wisdom, and Hogwarts shifting floorplan."
+    },
+    {
+      "id": "card_hufflepuff",
+      "number": 4,
+      "name": "Helga Hufflepuff",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+8 Max HP",
+      "lore": "Brought people from all walks of life together with famed food charms."
+    },
+    {
+      "id": "card_slytherin",
+      "number": 5,
+      "name": "Salazar Slytherin",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+3 ATK, +2 SPD",
+      "lore": "Renowned Parselmouth who built a hidden Chamber beneath the school."
+    },
+    {
+      "id": "card_dumbledore",
+      "number": 6,
+      "name": "Albus Dumbledore",
+      "title": "Headmaster of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+6 Max HP, +4 MP",
+      "lore": "Defeated Grindelwald in 1945 and discovered the 12 uses of dragon blood."
+    },
+    {
+      "id": "card_flamel",
+      "number": 7,
+      "name": "Nicolas Flamel",
+      "title": "Master Alchemist",
+      "rarity": "uncommon",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+6 Max HP",
+      "lore": "Only known maker of the Sorcerer's Stone and Elixir of Life."
+    },
+    {
+      "id": "card_paracelsus",
+      "number": 8,
+      "name": "Paracelsus",
+      "title": "Alchemical Pioneer",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 DEF",
+      "lore": "Renaissance genius credited with discovering Parseltongue notes."
+    },
+    {
+      "id": "card_agrippa",
+      "number": 9,
+      "name": "Cornelius Agrippa",
+      "title": "Author of Occult Tomes",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 Max MP",
+      "lore": "Celebrated wizard imprisoned by Muggles for his magical writings."
+    },
+    {
+      "id": "card_ptolemy",
+      "number": 10,
+      "name": "Ptolemy",
+      "title": "Astronomer Wizard",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 SPD",
+      "lore": "Mapped the stars and elusive planetary potion alignments."
+    },
+    {
+      "id": "card_morgana",
+      "number": 11,
+      "name": "Morgan le Fay",
+      "title": " Queen of Avalon",
+      "rarity": "uncommon",
+      "setGroup": "Duelists",
+      "passiveDesc": "+3 ATK",
+      "lore": "Bird Animagus skilled in healing magic and dark counter-charms."
+    },
+    {
+      "id": "card_circe",
+      "number": 12,
+      "name": "Circe",
+      "title": "Enchantress of Aeaea",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+2 ATK",
+      "lore": "Delighted in transfiguring lost sailors into harmless piglets."
+    },
+    {
+      "id": "card_cliodna",
+      "number": 13,
+      "name": "Cliodna",
+      "title": "Irish Druidess",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+3 Max HP",
+      "lore": "Discovered the properties of Moondew with her trio of songbirds."
+    },
+    {
+      "id": "card_wendelin",
+      "number": 14,
+      "name": "Wendelin the Weird",
+      "title": "Medieval Witch",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+2 DEF",
+      "lore": "Used Flame-Freezing Charms to enjoy tickling fires 47 times."
+    },
+    {
+      "id": "card_bowman",
+      "number": 15,
+      "name": "Bowman Wright",
+      "title": "Forger of the Golden Snitch",
+      "rarity": "uncommon",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+3 SPD",
+      "lore": "Metal-charmer from Godric's Hollow who invented the Golden Snitch."
+    },
+    {
+      "id": "card_gwenog",
+      "number": 16,
+      "name": "Gwenog Jones",
+      "title": "Holyhead Harpies Captain",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+2 ATK",
+      "lore": "Fearsome Beater who led the Harpies to storied victories."
+    },
+    {
+      "id": "card_roderick",
+      "number": 17,
+      "name": "Roderick Plumpton",
+      "title": "England Seeker",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+3 SPD",
+      "lore": "Caught the Snitch in three and a half seconds using the Plumpton Pass."
+    },
+    {
+      "id": "card_joscelind",
+      "number": 18,
+      "name": "Joscelind Wadcock",
+      "title": "Puddlemere Chaser",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+2 ATK",
+      "lore": "Held the British Quidditch scoring record of the twentieth century."
+    },
+    {
+      "id": "card_newt",
+      "number": 19,
+      "name": "Newt Scamander",
+      "title": "Magizoologist",
+      "rarity": "uncommon",
+      "setGroup": "Beasts",
+      "passiveDesc": "+5 Max HP",
+      "lore": "Author of Fantastic Beasts and Where to Find Them."
+    },
+    {
+      "id": "card_herpo",
+      "number": 20,
+      "name": "Herpo the Foul",
+      "title": "Creator of the Basilisk",
+      "rarity": "uncommon",
+      "setGroup": "Beasts",
+      "passiveDesc": "+3 ATK",
+      "lore": "Ancient Greek Parselmouth who hatched the first Basilisk."
+    },
+    {
+      "id": "card_bertie",
+      "number": 21,
+      "name": "Bertie Bott",
+      "title": "Confectioner Inventor",
+      "rarity": "common",
+      "setGroup": "Beasts",
+      "passiveDesc": "+4 Max HP",
+      "lore": "Created Every Flavour Beans by mistake while experimenting with socks."
+    },
+    {
+      "id": "card_hengist",
+      "number": 22,
+      "name": "Hengist of Woodcroft",
+      "title": "Founder of Hogsmeade",
+      "rarity": "common",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+3 Max HP",
+      "lore": "Established the all-wizarding village of Hogsmeade near Hogwarts."
+    },
+    {
+      "id": "card_armando",
+      "number": 23,
+      "name": "Armando Dippet",
+      "title": "Former Headmaster",
+      "rarity": "uncommon",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+3 Max MP",
+      "lore": "Headmaster of Hogwarts fifty years ago when the Chamber first opened."
+    },
+    {
+      "id": "card_lockhart",
+      "number": 24,
+      "name": "Gilderoy Lockhart",
+      "title": "Five-Time Witch Weekly Winner",
+      "rarity": "uncommon",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+2 SPD",
+      "lore": "Order of Merlin, Third Class, famed for his dazzling smile."
+    }
+  ],
+  "cardCombos": [
+    {
+      "id": "combo_alchemist_spark",
+      "name": "Alchemist Spark",
+      "cardIds": [
+        "card_agrippa",
+        "card_ptolemy",
+        "card_paracelsus"
+      ],
+      "power": 75,
+      "restoreAllMp": 10,
+      "description": "Unleashes an alchemical burst for heavy damage and +10 MP to the party."
+    },
+    {
+      "id": "combo_charm_chorus",
+      "name": "Druid Charm Chorus",
+      "cardIds": [
+        "card_circe",
+        "card_cliodna",
+        "card_wendelin"
+      ],
+      "power": 68,
+      "healAllHp": 45,
+      "description": "Ancient witch trio strikes enemies while healing the entire party +45 HP."
+    },
+    {
+      "id": "combo_quidditch_blitz",
+      "name": "Plumpton Blitz",
+      "cardIds": [
+        "card_gwenog",
+        "card_roderick",
+        "card_joscelind"
+      ],
+      "power": 92,
+      "stunEnemy": true,
+      "description": "Bludger & Snitch barrage that deals massive damage and stuns the target!"
+    },
+    {
+      "id": "combo_sweet_elixir",
+      "name": "Elixir Confection",
+      "cardIds": [
+        "card_flamel",
+        "card_bertie",
+        "card_hengist"
+      ],
+      "power": 60,
+      "healAllHp": 90,
+      "restoreAllMp": 18,
+      "description": "Flamel's restorative formula heals +90 HP and +18 MP across all allies."
+    },
+    {
+      "id": "combo_beast_tamer",
+      "name": "Magizoology Surge",
+      "cardIds": [
+        "card_newt",
+        "card_herpo",
+        "card_cliodna"
+      ],
+      "power": 110,
+      "stunEnemy": true,
+      "description": "Commands magical beasts for 110 base power and stuns monstrous foes."
+    },
+    {
+      "id": "combo_snitch_glory",
+      "name": "Golden Snitch Dive",
+      "cardIds": [
+        "card_bowman",
+        "card_roderick",
+        "card_dumbledore"
+      ],
+      "power": 128,
+      "description": "Rare Dumbledore stays safe while Bowman & Roderick deal 128 aerial damage!"
+    },
+    {
+      "id": "combo_avalon_tempest",
+      "name": "Tempest of Avalon",
+      "cardIds": [
+        "card_merlin",
+        "card_morgana",
+        "card_circe"
+      ],
+      "power": 140,
+      "restoreAllMp": 15,
+      "description": "Merlin (Rare, preserved) & Morgana call down arcane lightning!"
+    },
+    {
+      "id": "combo_headmaster_aegis",
+      "name": "Hogwarts Headmaster Aegis",
+      "cardIds": [
+        "card_dumbledore",
+        "card_armando",
+        "card_hengist"
+      ],
+      "power": 115,
+      "healAllHp": 110,
+      "description": "Dumbledore (Rare, preserved) shields the party (+110 HP) and blasts dark foes."
+    },
+    {
+      "id": "combo_founders_blade",
+      "name": "Founders' Valor",
+      "cardIds": [
+        "card_gryffindor",
+        "card_ravenclaw",
+        "card_hufflepuff"
+      ],
+      "power": 175,
+      "healAllHp": 80,
+      "description": "ALL 3 RARE CARDS PRESERVED! Legendary Founders strike for 175 damage + 80 HP heal!"
+    },
+    {
+      "id": "combo_hogwarts_eternal",
+      "name": "Four Houses United",
+      "cardIds": [
+        "card_gryffindor",
+        "card_slytherin",
+        "card_dumbledore"
+      ],
+      "power": 210,
+      "stunEnemy": true,
+      "description": "ALL 3 RARE CARDS PRESERVED! Ultimate Hogwarts judgment (210 power + Stun)!"
+    }
+  ],
+  "enemies": {
+    "giant_rat": {
+      "id": "giant_rat",
+      "name": "Giant Dungeon Rat",
+      "maxHp": 24,
+      "atk": 8,
+      "def": 3,
+      "spd": 10,
+      "xpReward": 18,
+      "sicklesReward": 6,
+      "weaknesses": [
+        "force",
+        "nature"
+      ],
+      "spriteType": "rat",
+      "primaryColor": "#78716c",
+      "secondaryColor": "#fca5a5",
+      "dropCardIds": [
+        "card_bertie",
+        "card_agrippa"
+      ],
+      "lore": "Scurries through Gringotts vaults and cellar stonework. Weak to Flipendo."
+    },
+    "garden_gnome": {
+      "id": "garden_gnome",
+      "name": "Mischievous Gnome",
+      "maxHp": 36,
+      "atk": 11,
+      "def": 5,
+      "spd": 12,
+      "xpReward": 26,
+      "sicklesReward": 9,
+      "weaknesses": [
+        "force",
+        "nature"
+      ],
+      "spriteType": "gnome",
+      "primaryColor": "#a16207",
+      "secondaryColor": "#dc2626",
+      "dropCardIds": [
+        "card_ptolemy",
+        "card_wendelin"
+      ],
+      "lore": "Knobbly little garden pest that hates Verdimillious sparks."
+    },
+    "fire_crab": {
+      "id": "fire_crab",
+      "name": "Jeweled Fire Crab",
+      "maxHp": 58,
+      "atk": 15,
+      "def": 9,
+      "spd": 9,
+      "xpReward": 38,
+      "sicklesReward": 14,
+      "weaknesses": [
+        "force",
+        "levitate",
+        "ice_bind"
+      ],
+      "resistances": [
+        "fire"
+      ],
+      "spriteType": "crab",
+      "primaryColor": "#0f766e",
+      "secondaryColor": "#f59e0b",
+      "dropCardIds": [
+        "card_gwenog",
+        "card_newt"
+      ],
+      "lore": "Ruby-shelled creature whose belly is vulnerable when flipped with Leviosa or Flipendo."
+    },
+    "armored_suit": {
+      "id": "armored_suit",
+      "name": "Haunted Armor Suit",
+      "maxHp": 82,
+      "atk": 19,
+      "def": 13,
+      "spd": 10,
+      "xpReward": 54,
+      "sicklesReward": 18,
+      "weaknesses": [
+        "fire",
+        "levitate"
+      ],
+      "spriteType": "armor",
+      "primaryColor": "#94a3b8",
+      "secondaryColor": "#cbd5e1",
+      "dropCardIds": [
+        "card_morgana",
+        "card_hengist"
+      ],
+      "lore": "Enchanted castle knight patrolling corridors at night."
+    },
+    "forest_spider": {
+      "id": "forest_spider",
+      "name": "Dark Forest Spider",
+      "maxHp": 74,
+      "atk": 21,
+      "def": 9,
+      "spd": 15,
+      "xpReward": 58,
+      "sicklesReward": 16,
+      "weaknesses": [
+        "fire",
+        "light"
+      ],
+      "spriteType": "spider",
+      "primaryColor": "#27272a",
+      "secondaryColor": "#ef4444",
+      "dropCardIds": [
+        "card_herpo",
+        "card_cliodna"
+      ],
+      "lore": "Venomous eight-legged hunter sensitive to Vermillious and Incendio."
+    },
+    "venomous_tentacula": {
+      "id": "venomous_tentacula",
+      "name": "Venomous Tentacula",
+      "maxHp": 96,
+      "atk": 23,
+      "def": 11,
+      "spd": 11,
+      "xpReward": 68,
+      "sicklesReward": 22,
+      "weaknesses": [
+        "fire",
+        "light"
+      ],
+      "spriteType": "plant",
+      "primaryColor": "#15803d",
+      "secondaryColor": "#a855f7",
+      "dropCardIds": [
+        "card_paracelsus",
+        "card_newt"
+      ],
+      "lore": "Spiky snapping plant whose vines shrivel against Incendio."
+    },
+    "mountain_troll": {
+      "id": "mountain_troll",
+      "name": "Mountain Troll",
+      "maxHp": 160,
+      "atk": 24,
+      "def": 12,
+      "spd": 8,
+      "xpReward": 140,
+      "sicklesReward": 45,
+      "weaknesses": [
+        "levitate",
+        "force"
+      ],
+      "spriteType": "troll",
+      "primaryColor": "#4d7c0f",
+      "secondaryColor": "#78350f",
+      "isBoss": true,
+      "dropCardIds": [
+        "card_gryffindor"
+      ],
+      "lore": "BOSS (160 HP): Full-grown dungeon troll! Weak to Wingardium Leviosa dropping its heavy wooden club."
+    },
+    "shadow_wraith": {
+      "id": "shadow_wraith",
+      "name": "Cloaked Shadow Wraith",
+      "maxHp": 240,
+      "atk": 30,
+      "def": 15,
+      "spd": 16,
+      "xpReward": 210,
+      "sicklesReward": 65,
+      "weaknesses": [
+        "light",
+        "fire"
+      ],
+      "spriteType": "wraith",
+      "primaryColor": "#1e1b4b",
+      "secondaryColor": "#c084fc",
+      "isBoss": true,
+      "dropCardIds": [
+        "card_hufflepuff"
+      ],
+      "lore": "BOSS (240 HP): Spectral Forbidden Forest stalker. Recoils from Lumos and Incendio!"
+    },
+    "devils_snare": {
+      "id": "devils_snare",
+      "name": "Devil's Snare",
+      "maxHp": 280,
+      "atk": 32,
+      "def": 16,
+      "spd": 12,
+      "xpReward": 240,
+      "sicklesReward": 70,
+      "weaknesses": [
+        "fire",
+        "light"
+      ],
+      "spriteType": "snare",
+      "primaryColor": "#14532d",
+      "secondaryColor": "#4ade80",
+      "isBoss": true,
+      "lore": "BOSS (280 HP): Crushing subterranean plant! Weak to bright Lumos light and roaring Incendio flames."
+    },
+    "black_chess_queen": {
+      "id": "black_chess_queen",
+      "name": "Black Chess Queen",
+      "maxHp": 340,
+      "atk": 36,
+      "def": 20,
+      "spd": 14,
+      "xpReward": 290,
+      "sicklesReward": 90,
+      "weaknesses": [
+        "force",
+        "ice_bind"
+      ],
+      "spriteType": "queen",
+      "primaryColor": "#1e293b",
+      "secondaryColor": "#facc15",
+      "isBoss": true,
+      "lore": "BOSS (340 HP): McGonagall's towering stone sovereign. Crack its marble armor with Flipendo & Petrificus!"
+    },
+    "quirrell_voldemort": {
+      "id": "quirrell_voldemort",
+      "name": "Quirrell & Voldemort",
+      "maxHp": 520,
+      "atk": 42,
+      "def": 22,
+      "spd": 18,
+      "xpReward": 500,
+      "sicklesReward": 150,
+      "weaknesses": [
+        "force",
+        "light",
+        "fire"
+      ],
+      "spriteType": "quirrell",
+      "primaryColor": "#581c87",
+      "secondaryColor": "#ef4444",
+      "isBoss": true,
+      "specialRule": "mirror_counter",
+      "lore": "FINAL BOSS (520 HP): Two-faced dark vessel before the Mirror of Erised! Vulnerable to Flipendo Tria & Mirror Counter."
+    }
+  },
+  "minigames": [
+    {
+      "id": "gringotts_cart",
+      "name": "Gringotts Vault Cart",
+      "chapterNumber": 1,
+      "mechanic": "rail_switch",
+      "themeColor": "#292524",
+      "accentColor": "#facc15",
+      "instructions": "Switch minecart tracks with UP/DOWN and tap A to hop cave hazards while collecting Sickles!",
+      "controlsHint": "UP/DOWN: Switch Rail • A: Jump",
+      "durationSec": 25,
+      "targets": {
+        "easy": 80,
+        "medium": 130,
+        "hard": 190
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.5
+      },
+      "rewardSickles": 25,
+      "rewardCardId": "card_joscelind"
+    },
+    {
+      "id": "remembrall_dive",
+      "name": "Remembrall Broom Dive",
+      "chapterNumber": 2,
+      "mechanic": "aerial_catch",
+      "themeColor": "#1e3a8a",
+      "accentColor": "#ef4444",
+      "instructions": "Fly with the D-Pad, hold A to boost, and intercept glowing Remembrall orbs while dodging gusts!",
+      "controlsHint": "D-Pad: Fly • A: Broom Boost",
+      "durationSec": 25,
+      "targets": {
+        "easy": 70,
+        "medium": 120,
+        "hard": 175
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.45
+      },
+      "rewardSickles": 25
+    },
+    {
+      "id": "filch_stealth",
+      "name": "Filch Night Stealth",
+      "chapterNumber": 3,
+      "mechanic": "stealth_maze",
+      "themeColor": "#172554",
+      "accentColor": "#fde047",
+      "instructions": "Collect 3 corridor keys and reach the exit door without stepping into Filch's sweeping lantern cone!",
+      "controlsHint": "D-Pad: Sneak • Hold B: Cloak Crouch",
+      "durationSec": 32,
+      "targets": {
+        "easy": 100,
+        "medium": 150,
+        "hard": 210
+      },
+      "speedMultiplier": {
+        "easy": 0.8,
+        "medium": 1.1,
+        "hard": 1.4
+      },
+      "rewardSickles": 30
+    },
+    {
+      "id": "quidditch_b1",
+      "name": "Quidditch Slytherin Match",
+      "chapterNumber": 4,
+      "mechanic": "aerial_catch",
+      "themeColor": "#14532d",
+      "accentColor": "#facc15",
+      "instructions": "Dodge iron Bludgers and Quirrell's jinx bolts as you chase down the darting Golden Snitch!",
+      "controlsHint": "D-Pad: Fly • A: Seeker Dash",
+      "durationSec": 28,
+      "targets": {
+        "easy": 90,
+        "medium": 145,
+        "hard": 210
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.2,
+        "hard": 1.55
+      },
+      "rewardSickles": 35
+    },
+    {
+      "id": "cloak_library",
+      "name": "Invisibility Cloak Sneak",
+      "chapterNumber": 4,
+      "mechanic": "stealth_maze",
+      "themeColor": "#1e1b4b",
+      "accentColor": "#38bdf8",
+      "instructions": "Gather Restricted Section Flamel notes under the Cloak while avoiding shrieking book lanterns!",
+      "controlsHint": "D-Pad: Move • Hold B: Cloak Shroud",
+      "durationSec": 32,
+      "targets": {
+        "easy": 100,
+        "medium": 155,
+        "hard": 215
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.45
+      },
+      "rewardSickles": 30
+    },
+    {
+      "id": "fluffy_flute",
+      "name": "Fluffy's Flute Lullaby",
+      "chapterNumber": 6,
+      "mechanic": "rhythm_spell",
+      "themeColor": "#3b0764",
+      "accentColor": "#4ade80",
+      "instructions": "Tap matching D-Pad / A / B notes inside the golden beat bar to keep all 3 heads of Fluffy asleep!",
+      "controlsHint": "LEFT / UP / RIGHT / A: Hit Flute Notes",
+      "durationSec": 26,
+      "targets": {
+        "easy": 85,
+        "medium": 140,
+        "hard": 200
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.48
+      },
+      "rewardSickles": 35
+    },
+    {
+      "id": "winged_key",
+      "name": "Winged Key Chase",
+      "chapterNumber": 6,
+      "mechanic": "aerial_catch",
+      "themeColor": "#0f172a",
+      "accentColor": "#93c5fd",
+      "instructions": "Tag the silver broken-winged key repeatedly while dodging angry swarming brass keys!",
+      "controlsHint": "D-Pad: Steer Broom • A: Dash Catch",
+      "durationSec": 26,
+      "targets": {
+        "easy": 90,
+        "medium": 140,
+        "hard": 195
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.2,
+        "hard": 1.5
+      },
+      "rewardSickles": 35
+    },
+    {
+      "id": "wizards_chess",
+      "name": "Wizard's Chess Endgame",
+      "chapterNumber": 6,
+      "mechanic": "tactical_aim",
+      "themeColor": "#1c1917",
+      "accentColor": "#f97316",
+      "instructions": "Aim knight-leap strikes down the marble board to shatter enemy pawns & bishops without hitting red Queen lines!",
+      "controlsHint": "LEFT/RIGHT: Aim Column • A: Knight Strike",
+      "durationSec": 28,
+      "targets": {
+        "easy": 85,
+        "medium": 135,
+        "hard": 190
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.45
+      },
+      "rewardSickles": 40
+    }
+  ]
+}

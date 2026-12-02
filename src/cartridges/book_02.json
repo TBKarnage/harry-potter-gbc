@@ -1,0 +1,2312 @@
+{
+  "bookId": "book_02",
+  "yearNumber": 2,
+  "title": "Harry Potter and the Chamber of Secrets",
+  "shortTitle": "Chamber of Secrets",
+  "subtitle": "Year 2 • Game Boy Color RPG",
+  "synopsis": "Dobby the house-elf warns Harry Potter not to return to Hogwarts, where the Chamber of Secrets has been opened and students are being Petrified. Armed with Gryffindor's Sword and Fawkes the Phoenix, face the Basilisk beneath the castle.",
+  "cartridgeColor": "#146b48",
+  "labelAccent": "#34d399",
+  "startingMap": "privet_drive_bedroom",
+  "startingX": 3,
+  "startingY": 5,
+  "enableFolioCarryover": true,
+  "sramKey": "hp_gbc_sram_v1.book_02",
+  "startingInventory": {
+    "wiggenweld_potion": 3,
+    "bertie_beans": 3,
+    "pepperup_potion": 2
+  },
+  "startingSpells": {
+    "informous": 1,
+    "flipendo": 2,
+    "vermillious": 1,
+    "verdimillious": 1,
+    "lumos": 1
+  },
+  "startingCards": [
+    "card_paracelsus",
+    "card_agrippa",
+    "card_ptolemy"
+  ],
+  "startingEquipment": {
+    "wand": "holly_wand",
+    "robe": "winter_cloak"
+  },
+  "introScenes": [
+    {
+      "id": "b2_intro_1",
+      "sceneArt": "dobby_bedroom",
+      "headline": "DOBBY'S WARNING",
+      "caption": "\"Harry Potter must not return to Hogwarts! Terrible things are plotted this year!\""
+    },
+    {
+      "id": "b2_intro_2",
+      "sceneArt": "flying_car",
+      "headline": "THE FLYING ANGLIA",
+      "caption": "Rescued by Ron in Mr. Weasley's turquoise Ford Anglia, Harry soars through the starry clouds!"
+    },
+    {
+      "id": "b2_intro_3",
+      "sceneArt": "chamber_serpent",
+      "headline": "CHAMBER OF SECRETS",
+      "caption": "Deep below Moaning Myrtle's bathroom, an ancient serpent awakens at the Heir's call..."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "id": "b2_ch1",
+      "title": "Ch.1: Dobby's Warning & The Burrow",
+      "objectiveSummary": "Confront Dobby, escape to The Burrow, and help Mrs. Weasley de-gnome the garden!",
+      "safeHubMapId": "the_burrow_garden",
+      "safeHubX": 5,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 2,
+      "id": "b2_ch2",
+      "title": "Ch.2: Knockturn Alley & Whomping Willow",
+      "objectiveSummary": "Escape Borgin & Burkes, reunite with Hermione, and survive the Whomping Willow crash!",
+      "safeHubMapId": "the_burrow_garden",
+      "safeHubX": 5,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 3,
+      "id": "b2_ch3",
+      "title": "Ch.3: Writing on the Wall & Dueling Club",
+      "objectiveSummary": "Clear Cornish Pixies, acquire Skurge & Petrificus Totalus, and duel Draco Malfoy!",
+      "safeHubMapId": "hogwarts_second_year_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 4,
+      "id": "b2_ch4",
+      "title": "Ch.4: Polyjuice Potion & Riddle's Diary",
+      "objectiveSummary": "Brew Polyjuice in Myrtle's Bathroom, infiltrate Slytherin, and uncover Tom Riddle's Diary!",
+      "safeHubMapId": "hogwarts_second_year_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron",
+        "hermione"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 5,
+      "id": "b2_ch5",
+      "title": "Ch.5: Follow the Spiders",
+      "objectiveSummary": "Venture into Aragog's Hollow with Ron after Hermione is Petrified!",
+      "safeHubMapId": "hogwarts_second_year_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron"
+      ],
+      "defaultGuestId": null
+    },
+    {
+      "number": 6,
+      "id": "b2_ch6",
+      "title": "Ch.6: The Chamber of Secrets",
+      "objectiveSummary": "Open Myrtle's sink with Parseltongue, survive Lockhart, and slay the Basilisk with Gryffindor's Sword & Fawkes!",
+      "safeHubMapId": "hogwarts_second_year_hall",
+      "safeHubX": 6,
+      "safeHubY": 6,
+      "defaultPartyIds": [
+        "harry",
+        "ron"
+      ],
+      "defaultGuestId": "lockhart"
+    }
+  ],
+  "maps": {
+    "privet_drive_bedroom": {
+      "id": "privet_drive_bedroom",
+      "name": "Harry's Bedroom",
+      "chapterNumber": 1,
+      "theme": "cupboard",
+      "width": 12,
+      "height": 10,
+      "grid": [
+        "############",
+        "#..B....=..#",
+        "#..........#",
+        "#...,,,,...#",
+        "#...,,,,...#",
+        "#..........#",
+        "#..=....B..#",
+        "#..........#",
+        "#####,,#####",
+        "############"
+      ],
+      "portals": [
+        {
+          "x": 5,
+          "y": 8,
+          "targetMap": "the_burrow_garden",
+          "targetX": 5,
+          "targetY": 7,
+          "label": "Fly Ford Anglia to The Burrow",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_dobby_met",
+          "lockedMessage": "Speak with Dobby the House-Elf bouncing on your bed first!"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "targetMap": "the_burrow_garden",
+          "targetX": 5,
+          "targetY": 7,
+          "label": "Fly Ford Anglia to The Burrow",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_dobby_met",
+          "lockedMessage": "Speak with Dobby first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_dobby_b2",
+          "name": "Dobby the House-Elf",
+          "x": 7,
+          "y": 3,
+          "robeColor": "#d6d3d1",
+          "hairColor": "#fcd34d",
+          "dialogue": [
+            "\"Harry Potter must not go back to Hogwarts! Dobby heard dark plots — history is to repeat itself!\"",
+            "CRASH! Ron, Fred & George rip the bars off the window in the turquoise Flying Ford Anglia! Ron joins your party!"
+          ],
+          "afterFlagDialogue": [
+            "\"Climb out the south window into the Ford Anglia to reach The Burrow!\""
+          ],
+          "setsFlag": "b2_dobby_met",
+          "partyOverride": [
+            "harry",
+            "ron"
+          ],
+          "grantsCardId": "card_bertie"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_pd_1",
+          "x": 3,
+          "y": 1,
+          "kind": "dresser",
+          "label": "Desk Drawer",
+          "rewardType": "card",
+          "rewardId": "card_hengist"
+        },
+        {
+          "id": "b2_pd_2",
+          "x": 8,
+          "y": 6,
+          "kind": "chest",
+          "label": "Hedwig's Cage Stash",
+          "rewardType": "sickles",
+          "rewardAmount": 30
+        }
+      ],
+      "encounterPool": [],
+      "cloudCount": 0
+    },
+    "the_burrow_garden": {
+      "id": "the_burrow_garden",
+      "name": "The Burrow & Garden",
+      "chapterNumber": 1,
+      "theme": "burrow",
+      "width": 14,
+      "height": 11,
+      "grid": [
+        "##############",
+        "#..T..,,,..T.#",
+        "#.....,,,....#",
+        "#..=..,,,..=.#",
+        "#............#",
+        "#.###....###.#",
+        "#.....,,,....#",
+        "#..T..,,,..T.#",
+        "#.....,,,....#",
+        "#............#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 1,
+          "y": 9,
+          "targetMap": "privet_drive_bedroom",
+          "targetX": 5,
+          "targetY": 7,
+          "label": "Privet Memory",
+          "showQuestionMark": false
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "targetMap": "knockturn_diagon",
+          "targetX": 3,
+          "targetY": 7,
+          "label": "Floo Fireplace (Ch.2)",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_garden_degnomed",
+          "lockedMessage": "Help Mrs. Weasley de-gnome The Burrow's garden first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_molly_weasley",
+          "name": "Mrs. Weasley",
+          "x": 4,
+          "y": 7,
+          "robeColor": "#9a3412",
+          "hairColor": "#ea580c",
+          "healsParty": true,
+          "dialogue": [
+            "\"Have a hot breakfast, dears — HP & MP restored! Now clear those pesky gnomes out of the garden patch!\""
+          ]
+        },
+        {
+          "id": "npc_garden_patch",
+          "name": "Gnome Garden Patch",
+          "x": 9,
+          "y": 7,
+          "robeColor": "#3f6212",
+          "hairColor": "#dc2626",
+          "dialogue": [
+            "Dozens of gnomes giggle behind the cabbages! Launching DE-GNOME THE GARDEN!"
+          ],
+          "afterFlagDialogue": [
+            "\"Brilliant tosses! Grab a pinch of Floo Powder at the north hearth to travel to Diagon Alley!\" (Throw the Gnomes also unlocked in Arcade!)"
+          ],
+          "startsMinigameId": "degnome_garden",
+          "minigameWinFlag": "b2_garden_degnomed",
+          "advancesToChapter": 2
+        },
+        {
+          "id": "npc_attic_ghoul",
+          "name": "Attic Ghoul Quest",
+          "x": 11,
+          "y": 2,
+          "robeColor": "#4d7c0f",
+          "hairColor": "#a3e635",
+          "sideQuestTitle": "Ghoul in the Attic",
+          "dialogue": [
+            "SIDE QUEST — Ghoul in the Attic: You calm the clanking attic pipes and find Fred & George's secret stash!",
+            "Received 3x Bertie Bott's Beans + Mucus Adnauseam!"
+          ],
+          "afterFlagDialogue": [
+            "The attic ghoul bangs cheerfully on the water tank."
+          ],
+          "setsFlag": "b2_ghoul_done",
+          "grantsItemId": "bertie_beans",
+          "grantsItemQty": 3,
+          "grantsSpellId": "mucus_adnauseam",
+          "grantsSpellTier": 1
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_bg_1",
+          "x": 2,
+          "y": 2,
+          "kind": "chest",
+          "label": "Arthur's Plug Collection",
+          "rewardType": "card",
+          "rewardId": "card_armando"
+        },
+        {
+          "id": "b2_bg_2",
+          "x": 12,
+          "y": 8,
+          "kind": "wall_hole",
+          "label": "Garden Stone Wall",
+          "rewardType": "sickles",
+          "rewardAmount": 35
+        }
+      ],
+      "encounterPool": [
+        "garden_gnome",
+        "egg_beater"
+      ],
+      "cloudCount": 2
+    },
+    "knockturn_diagon": {
+      "id": "knockturn_diagon",
+      "name": "Knockturn & Willow",
+      "chapterNumber": 2,
+      "theme": "alley",
+      "width": 14,
+      "height": 10,
+      "grid": [
+        "##############",
+        "#..B..,,...T.#",
+        "#.....,,.....#",
+        "#..=..,,...T.#",
+        "#.....####.###",
+        "#............#",
+        "#..,,,.......#",
+        "#..,,,....=..#",
+        "#............#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 2,
+          "y": 8,
+          "targetMap": "the_burrow_garden",
+          "targetX": 6,
+          "targetY": 2,
+          "label": "The Burrow",
+          "showQuestionMark": false
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "targetMap": "hogwarts_second_year_hall",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Enter Hogwarts (Ch.3)",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_willow_beaten",
+          "lockedMessage": "Fly the Ford Anglia and survive the Whomping Willow first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_hermione_lockhart_shop",
+          "name": "Hermione & Lockhart",
+          "x": 4,
+          "y": 3,
+          "robeColor": "#3a7ca5",
+          "hairColor": "#fde047",
+          "dialogue": [
+            "Escaping Borgin & Burkes, you reunite with Hagrid and Hermione at Flourish & Blotts!",
+            "Gilderoy Lockhart hands out a signed photo card, and Hermione rejoins the active trio!",
+            "\"Platform 9 3/4 is sealed! Let's fly the Ford Anglia to Hogwarts!\""
+          ],
+          "afterFlagDialogue": [
+            "\"Head east to pilot the Ford Anglia and face the Whomping Willow!\""
+          ],
+          "setsFlag": "b2_hermione_joined",
+          "partyOverride": [
+            "harry",
+            "ron",
+            "hermione"
+          ],
+          "grantsCardId": "card_lockhart",
+          "startsMinigameId": "flying_anglia",
+          "minigameWinFlag": "b2_anglia_flown"
+        },
+        {
+          "id": "npc_whomping_willow",
+          "name": "Whomping Willow",
+          "x": 10,
+          "y": 3,
+          "robeColor": "#3f6212",
+          "hairColor": "#713f12",
+          "requiredFlag": "b2_anglia_flown",
+          "hideIfFlag": "b2_willow_beaten",
+          "dialogue": [
+            "CRUNCH! The Ford Anglia crashes into the ancient Whomping Willow! Its thrashing branches attack!"
+          ],
+          "startsBossEnemyIds": [
+            "whomping_willow"
+          ],
+          "bossDefeatFlag": "b2_willow_beaten",
+          "advancesToChapter": 3,
+          "grantsSpellId": "incendio",
+          "grantsSpellTier": 1
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_kd_1",
+          "x": 2,
+          "y": 2,
+          "kind": "chest",
+          "label": "Borgin Cabinet Chest",
+          "rewardType": "card",
+          "rewardId": "card_herpo"
+        },
+        {
+          "id": "b2_kd_2",
+          "x": 11,
+          "y": 8,
+          "kind": "dueling_chest",
+          "label": "Knockturn Spell Chest",
+          "rewardType": "spell",
+          "rewardId": "vermillious",
+          "spellTier": 2
+        }
+      ],
+      "encounterPool": [
+        "giant_rat",
+        "egg_beater"
+      ],
+      "cloudCount": 2
+    },
+    "hogwarts_second_year_hall": {
+      "id": "hogwarts_second_year_hall",
+      "name": "Hogwarts & Dueling Club",
+      "chapterNumber": 3,
+      "theme": "castle",
+      "width": 15,
+      "height": 12,
+      "grid": [
+        "###############",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#..=..,,,..=..#",
+        "#.............#",
+        "#.####~~~####.#",
+        "#.....,,,.....#",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#.............#",
+        "######,,,######",
+        "###############"
+      ],
+      "portals": [
+        {
+          "x": 7,
+          "y": 10,
+          "targetMap": "knockturn_diagon",
+          "targetX": 11,
+          "targetY": 2,
+          "label": "Castle Grounds",
+          "showQuestionMark": false
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "targetMap": "myrtles_bathroom",
+          "targetX": 6,
+          "targetY": 8,
+          "label": "Moaning Myrtle's Bathroom (Ch.4)",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_draco_dueled",
+          "lockedMessage": "Clear Lockhart's Pixies, get Skurge from Filch's desk, and win the Dueling Club match vs. Draco first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_pomfrey_b2",
+          "name": "Madam Pomfrey",
+          "x": 3,
+          "y": 8,
+          "robeColor": "#f8fafc",
+          "hairColor": "#cbd5e1",
+          "healsParty": true,
+          "dialogue": [
+            "\"Rest here in the Hospital Wing anytime — full HP and MP restored!\""
+          ]
+        },
+        {
+          "id": "npc_katie_bell",
+          "name": "Katie Bell",
+          "x": 11,
+          "y": 8,
+          "robeColor": "#991b1b",
+          "hairColor": "#92400e",
+          "sideQuestTitle": "Katie Bell's Lost Book",
+          "dialogue": [
+            "SIDE QUEST — Katie Bell's Lost Book: You return her misplaced tome!",
+            "\"Thank you, Harry! Keep these notes — your party learned Petrificus Totalus!\""
+          ],
+          "afterFlagDialogue": [
+            "\"Petrificus Totalus can freeze even tough duelists!\""
+          ],
+          "setsFlag": "b2_katie_done",
+          "grantsSpellId": "petrificus_totalus",
+          "grantsSpellTier": 1
+        },
+        {
+          "id": "npc_pixie_cage",
+          "name": "Cornish Pixie Cage",
+          "x": 4,
+          "y": 3,
+          "robeColor": "#2563eb",
+          "hairColor": "#93c5fd",
+          "dialogue": [
+            "Lockhart opens a cage of freshly caught Cornish Pixies and dives under his desk!",
+            "Launching GRAB THE PIXIES!"
+          ],
+          "afterFlagDialogue": [
+            "The DADA classroom is clear, and Headless Bowling & Quidditch are open in the Arcade!"
+          ],
+          "startsMinigameId": "grab_pixies",
+          "minigameWinFlag": "b2_pixies_caught",
+          "grantsSpellId": "skurge",
+          "grantsSpellTier": 1
+        },
+        {
+          "id": "npc_draco_duel",
+          "name": "Draco Malfoy (Dueling Club)",
+          "x": 10,
+          "y": 3,
+          "robeColor": "#065f46",
+          "hairColor": "#fef08a",
+          "requiredFlag": "b2_pixies_caught",
+          "hideIfFlag": "b2_draco_dueled",
+          "dialogue": [
+            "\"Scared, Potter?\" Snape & Lockhart summon you onto the gilded Dueling Club stage!",
+            "You learn Expelliarmus! Defeat Draco Malfoy (300 HP) — and Harry speaks Parseltongue to the conjured serpent!"
+          ],
+          "grantsSpellId": "expelliarmus",
+          "grantsSpellTier": 1,
+          "startsBossEnemyIds": [
+            "draco_duelist"
+          ],
+          "bossDefeatFlag": "b2_draco_dueled",
+          "advancesToChapter": 4
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_sy_1",
+          "x": 2,
+          "y": 6,
+          "kind": "dresser",
+          "label": "Filch's Office Desk",
+          "rewardType": "spell",
+          "rewardId": "fumos",
+          "spellTier": 1
+        },
+        {
+          "id": "b2_sy_2",
+          "x": 13,
+          "y": 6,
+          "kind": "dueling_chest",
+          "label": "7-Year Dueling Trophy Chest",
+          "rewardType": "card",
+          "rewardId": "card_dumbledore"
+        }
+      ],
+      "encounterPool": [
+        "armored_suit",
+        "venomous_tentacula"
+      ],
+      "cloudCount": 2
+    },
+    "myrtles_bathroom": {
+      "id": "myrtles_bathroom",
+      "name": "Myrtle & Slytherin Dungeon",
+      "chapterNumber": 4,
+      "theme": "slytherin",
+      "width": 14,
+      "height": 11,
+      "grid": [
+        "##############",
+        "#..~..#...=..#",
+        "#.....#......#",
+        "#..~..#...T..#",
+        "#.....###.####",
+        "#.....,,,....#",
+        "#..T..,,,.T..#",
+        "#.....,,,....#",
+        "#............#",
+        "######,,######",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 6,
+          "y": 9,
+          "targetMap": "hogwarts_second_year_hall",
+          "targetX": 7,
+          "targetY": 2,
+          "label": "Grand Staircase",
+          "showQuestionMark": false
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "targetMap": "aragog_hollow",
+          "targetX": 2,
+          "targetY": 5,
+          "label": "Aragog's Hollow (Ch.5)",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_diary_found",
+          "lockedMessage": "Question Draco in Slytherin and examine Tom Riddle's Diary first!"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "targetMap": "chamber_of_secrets_sanctum",
+          "targetX": 6,
+          "targetY": 9,
+          "label": "Copper Serpent Sink (Ch.6)",
+          "showQuestionMark": true,
+          "requiredFlag": "b2_aragog_beaten",
+          "lockedMessage": "A tiny snake is etched on the tap... Follow the spiders in the Forbidden Forest (east exit) first!"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_ccc_chest_runner",
+          "name": "CCC Challenge Chest",
+          "x": 4,
+          "y": 6,
+          "robeColor": "#d97706",
+          "hairColor": "#fef3c7",
+          "dialogue": [
+            "Professor Flitwick's Curses & Counter-Curses Musical Chest pops open!",
+            "Launching FLITWICK BOOGALOO! (Transfiguration Challenge also unlocked!)"
+          ],
+          "afterFlagDialogue": [
+            "\"Magnificent wand rhythm! Take this Rare Rowena Ravenclaw Card!\""
+          ],
+          "startsMinigameId": "flitwick_boogaloo",
+          "minigameWinFlag": "b2_boogaloo_won",
+          "grantsCardId": "card_ravenclaw"
+        },
+        {
+          "id": "npc_crabbe_goyle_riddle",
+          "name": "Slytherin Guard & Diary",
+          "x": 10,
+          "y": 2,
+          "robeColor": "#064e3b",
+          "hairColor": "#a7f3d0",
+          "hideIfFlag": "b2_diary_found",
+          "dialogue": [
+            "Polyjuice Potion wears off inside the Slytherin Dungeon as Crabbe & Goyle spot you — and Tom Riddle's black diary glows on the flooded floor!",
+            "After this duel, Hermione is found Petrified holding a hand-mirror (\"Pipes!\") — leaving Harry & Ron to follow the spiders!"
+          ],
+          "startsBossEnemyIds": [
+            "crabbe_duel",
+            "goyle_duel"
+          ],
+          "bossDefeatFlag": "b2_diary_found",
+          "advancesToChapter": 5,
+          "partyOverride": [
+            "harry",
+            "ron"
+          ],
+          "grantsSpellId": "expelliarmus",
+          "grantsSpellTier": 2
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_mb_1",
+          "x": 5,
+          "y": 2,
+          "kind": "chest",
+          "label": "Polyjuice Cauldron Stash",
+          "rewardType": "item",
+          "rewardId": "mega_wiggenweld",
+          "rewardAmount": 2
+        },
+        {
+          "id": "b2_mb_2",
+          "x": 12,
+          "y": 2,
+          "kind": "dueling_chest",
+          "label": "Dungeon Silver Chest",
+          "rewardType": "card",
+          "rewardId": "card_gryffindor"
+        }
+      ],
+      "encounterPool": [
+        "egg_beater",
+        "armored_suit"
+      ],
+      "cloudCount": 2
+    },
+    "aragog_hollow": {
+      "id": "aragog_hollow",
+      "name": "Aragog's Hollow",
+      "chapterNumber": 5,
+      "theme": "forest",
+      "width": 14,
+      "height": 10,
+      "grid": [
+        "##############",
+        "#..T....T...T#",
+        "#....,,......#",
+        "#.T..,,..T...#",
+        "#....,,......#",
+        "#.......,,...#",
+        "#.T.....,,..T#",
+        "#.......,,...#",
+        "#............#",
+        "##############"
+      ],
+      "portals": [
+        {
+          "x": 1,
+          "y": 5,
+          "targetMap": "myrtles_bathroom",
+          "targetX": 11,
+          "targetY": 6,
+          "label": "Return to Myrtle's Sink",
+          "showQuestionMark": true
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_feral_anglia",
+          "name": "Feral Ford Anglia",
+          "x": 4,
+          "y": 7,
+          "robeColor": "#38bdf8",
+          "hairColor": "#f8fafc",
+          "healsParty": true,
+          "dialogue": [
+            "The loyal turquoise Ford Anglia flashes its headlights in the woods — Harry & Ron restore full HP & MP!"
+          ]
+        },
+        {
+          "id": "npc_aragog_boss",
+          "name": "Aragog the Acromantula",
+          "x": 10,
+          "y": 3,
+          "robeColor": "#27272a",
+          "hairColor": "#ef4444",
+          "hideIfFlag": "b2_aragog_beaten",
+          "dialogue": [
+            "\"Hagrid never opened the Chamber of Secrets! The girl was found in a bathroom... Now my sons and daughters must feast!\"",
+            "BOSS BATTLE: Aragog (390 HP)! Watch out for his 80-damage Venomous Pincer strike and burn webs with Incendio!"
+          ],
+          "startsBossEnemyIds": [
+            "aragog_boss"
+          ],
+          "bossDefeatFlag": "b2_aragog_beaten",
+          "advancesToChapter": 6,
+          "guestOverride": "lockhart",
+          "grantsSpellId": "incendio",
+          "grantsSpellTier": 3,
+          "grantsCardId": "card_hufflepuff"
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_ah_1",
+          "x": 3,
+          "y": 2,
+          "kind": "chest",
+          "label": "Webbed Explorer Pack",
+          "rewardType": "item",
+          "rewardId": "phoenix_draught",
+          "rewardAmount": 2
+        },
+        {
+          "id": "b2_ah_2",
+          "x": 12,
+          "y": 8,
+          "kind": "wall_hole",
+          "label": "Hollow Root Cache",
+          "rewardType": "card",
+          "rewardId": "card_newt"
+        }
+      ],
+      "encounterPool": [
+        "forest_spider",
+        "venomous_tentacula"
+      ],
+      "cloudCount": 3
+    },
+    "chamber_of_secrets_sanctum": {
+      "id": "chamber_of_secrets_sanctum",
+      "name": "Chamber of Secrets",
+      "chapterNumber": 6,
+      "theme": "chamber",
+      "width": 15,
+      "height": 12,
+      "grid": [
+        "###############",
+        "#..~..,,,..~..#",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#..T..,,,..T..#",
+        "#.####,,,####.#",
+        "#.....,,,.....#",
+        "#..T..,,,..T..#",
+        "#.....,,,.....#",
+        "#.............#",
+        "######,,,######",
+        "###############"
+      ],
+      "portals": [
+        {
+          "x": 7,
+          "y": 10,
+          "targetMap": "myrtles_bathroom",
+          "targetX": 3,
+          "targetY": 2,
+          "label": "Pipe Ascent",
+          "showQuestionMark": false
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_lockhart_betrayal",
+          "name": "Gilderoy Lockhart",
+          "x": 7,
+          "y": 7,
+          "robeColor": "#3a7ca5",
+          "hairColor": "#fde047",
+          "hideIfFlag": "b2_lockhart_beaten",
+          "dialogue": [
+            "Lockhart snatches Ron's broken wand: \"The adventure ends here, boys! Obliviate—\"",
+            "BOSS DUEL: Gilderoy Lockhart (500 HP)! After the cave-in separates Ron, Fawkes flies in carrying the Sorting Hat & Sword of Gryffindor!"
+          ],
+          "startsBossEnemyIds": [
+            "lockhart_boss"
+          ],
+          "bossDefeatFlag": "b2_lockhart_beaten",
+          "partyOverride": [
+            "harry"
+          ],
+          "guestOverride": "fawkes",
+          "grantsItemId": "gryffindor_sword"
+        },
+        {
+          "id": "npc_sorting_hat_fawkes",
+          "name": "Fawkes & Sorting Hat",
+          "x": 4,
+          "y": 4,
+          "robeColor": "#dc2626",
+          "hairColor": "#facc15",
+          "requiredFlag": "b2_lockhart_beaten",
+          "healsParty": true,
+          "dialogue": [
+            "Fawkes sings a golden melody — restoring full HP & MP! Make sure the Sword of Gryffindor is equipped (auto-equipped on Harry)!",
+            "CANONICAL RULE vs. THE BASILISK: Standard wand spells are disabled! Strike with the Sword of Gryffindor, Folio Triplicus Card Combos, Items, and Fawkes!"
+          ]
+        },
+        {
+          "id": "npc_riddle_basilisk",
+          "name": "Tom Riddle & The Basilisk",
+          "x": 7,
+          "y": 2,
+          "robeColor": "#065f46",
+          "hairColor": "#34d399",
+          "requiredFlag": "b2_lockhart_beaten",
+          "hideIfFlag": "b2_campaign_complete",
+          "dialogue": [
+            "\"I am Lord Voldemort! Speak to me, Slytherin, greatest of the Hogwarts Four!\"",
+            "Slytherin's stone mouth grinds open — THE BASILISK (720 HP) slithers forth! Wield the Sword of Gryffindor & Card Combos alongside Fawkes!"
+          ],
+          "startsBossEnemyIds": [
+            "the_basilisk"
+          ],
+          "bossDefeatFlag": "b2_campaign_complete",
+          "partyOverride": [
+            "harry",
+            "ron",
+            "hermione"
+          ],
+          "guestOverride": null,
+          "grantsCardId": "card_slytherin"
+        },
+        {
+          "id": "npc_dobby_free",
+          "name": "Freed Dobby & Ginny",
+          "x": 7,
+          "y": 3,
+          "robeColor": "#fef3c7",
+          "hairColor": "#fbbf24",
+          "requiredFlag": "b2_campaign_complete",
+          "healsParty": true,
+          "dialogue": [
+            "VICTORY! Harry pierces Tom Riddle's Diary with a Basilisk fang, saving Ginny, and tricks Lucius Malfoy into giving Dobby a sock!",
+            "\"Master has given Dobby a sock! Dobby is FREE!\"",
+            "Hermione is cured by the Mandrake draught! Save your completed Chamber of Secrets file or chase High Scores in all 8 Arcade Minigames!"
+          ]
+        }
+      ],
+      "containers": [
+        {
+          "id": "b2_cs_1",
+          "x": 2,
+          "y": 8,
+          "kind": "chest",
+          "label": "Serpent Shedding Chest",
+          "rewardType": "item",
+          "rewardId": "mega_wiggenweld",
+          "rewardAmount": 3
+        },
+        {
+          "id": "b2_cs_2",
+          "x": 12,
+          "y": 8,
+          "kind": "dueling_chest",
+          "label": "Founder Relic Chest",
+          "rewardType": "card",
+          "rewardId": "card_merlin"
+        }
+      ],
+      "encounterPool": [],
+      "cloudCount": 0
+    }
+  },
+  "partyMembers": {
+    "harry": {
+      "id": "harry",
+      "name": "Harry",
+      "role": "hero",
+      "robeColor": "#9e2430",
+      "hairColor": "#1b1a20",
+      "baseHp": 95,
+      "baseMp": 28,
+      "baseAtk": 16,
+      "baseDef": 12,
+      "baseSpd": 15,
+      "hpPerLevel": 18,
+      "mpPerLevel": 5,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "ron": {
+      "id": "ron",
+      "name": "Ron",
+      "role": "companion",
+      "robeColor": "#8d2b24",
+      "hairColor": "#d96226",
+      "baseHp": 105,
+      "baseMp": 22,
+      "baseAtk": 15,
+      "baseDef": 13,
+      "baseSpd": 12,
+      "hpPerLevel": 20,
+      "mpPerLevel": 4,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "hermione": {
+      "id": "hermione",
+      "name": "Hermione",
+      "role": "companion",
+      "robeColor": "#842538",
+      "hairColor": "#7a4928",
+      "baseHp": 86,
+      "baseMp": 36,
+      "baseAtk": 17,
+      "baseDef": 12,
+      "baseSpd": 16,
+      "hpPerLevel": 16,
+      "mpPerLevel": 6,
+      "atkPerLevel": 4,
+      "defPerLevel": 3
+    },
+    "hagrid": {
+      "id": "hagrid",
+      "name": "Hagrid",
+      "role": "guest",
+      "robeColor": "#5c3c24",
+      "hairColor": "#231915",
+      "baseHp": 220,
+      "baseMp": 20,
+      "baseAtk": 24,
+      "baseDef": 20,
+      "baseSpd": 10,
+      "hpPerLevel": 20,
+      "mpPerLevel": 2,
+      "atkPerLevel": 4,
+      "defPerLevel": 4,
+      "guestAssistName": "Pink Umbrella Thump",
+      "guestAssistDesc": "Hagrid swings his concealed oak wand-umbrella to protect Harry!",
+      "guestAssistPower": 30,
+      "guestAssistHeal": 12
+    },
+    "lockhart": {
+      "id": "lockhart",
+      "name": "Lockhart",
+      "role": "guest",
+      "robeColor": "#3a7ca5",
+      "hairColor": "#e8c55a",
+      "baseHp": 150,
+      "baseMp": 30,
+      "baseAtk": 12,
+      "baseDef": 12,
+      "baseSpd": 14,
+      "hpPerLevel": 10,
+      "mpPerLevel": 4,
+      "atkPerLevel": 2,
+      "defPerLevel": 2,
+      "guestAssistName": "Peskipiksi Pesternomi!",
+      "guestAssistDesc": "Lockhart flashes a dazzling smile and waves his wand dramatically!",
+      "guestAssistPower": 14,
+      "guestAssistHeal": 8
+    },
+    "fawkes": {
+      "id": "fawkes",
+      "name": "Fawkes",
+      "role": "guest",
+      "robeColor": "#d93829",
+      "hairColor": "#f4b93b",
+      "baseHp": 260,
+      "baseMp": 40,
+      "baseAtk": 32,
+      "baseDef": 24,
+      "baseSpd": 22,
+      "hpPerLevel": 20,
+      "mpPerLevel": 5,
+      "atkPerLevel": 5,
+      "defPerLevel": 4,
+      "guestAssistName": "Phoenix Tears & Talons",
+      "guestAssistDesc": "Fawkes blinds the serpent and sheds healing Phoenix Tears over Harry!",
+      "guestAssistPower": 48,
+      "guestAssistHeal": 42
+    }
+  },
+  "spells": {
+    "informous": {
+      "id": "informous",
+      "name": "Informous",
+      "element": "scan",
+      "mpCosts": [
+        0,
+        0,
+        0
+      ],
+      "powers": [
+        8,
+        12,
+        16
+      ],
+      "effect": "scan",
+      "description": "Logs enemy HP & elemental weaknesses into Folio Bruti (0 MP)."
+    },
+    "flipendo": {
+      "id": "flipendo",
+      "name": "Flipendo",
+      "element": "force",
+      "mpCosts": [
+        0,
+        5,
+        10
+      ],
+      "powers": [
+        22,
+        42,
+        74
+      ],
+      "description": "Knockback Jinx (Uno 0 MP / Duo 5 MP / Tria 10 MP). Reliable physical force."
+    },
+    "wingardium_leviosa": {
+      "id": "wingardium_leviosa",
+      "name": "Wingardium Leviosa",
+      "element": "levitate",
+      "mpCosts": [
+        4,
+        10,
+        18
+      ],
+      "powers": [
+        28,
+        52,
+        86
+      ],
+      "effect": "stun",
+      "description": "Levitation Charm — drops heavy clubs & objects onto large foes!"
+    },
+    "lumos": {
+      "id": "lumos",
+      "name": "Lumos",
+      "element": "light",
+      "mpCosts": [
+        4,
+        10,
+        20
+      ],
+      "powers": [
+        26,
+        50,
+        88
+      ],
+      "effect": "blind",
+      "description": "Wand-Lighting Charm — sears dark plants, shadows, and dungeon lurkers."
+    },
+    "vermillious": {
+      "id": "vermillious",
+      "name": "Vermillious",
+      "element": "fire",
+      "mpCosts": [
+        3,
+        8,
+        16
+      ],
+      "powers": [
+        26,
+        48,
+        80
+      ],
+      "description": "Red Sparks Jinx — fiery jet effective against beasts and spiders."
+    },
+    "verdimillious": {
+      "id": "verdimillious",
+      "name": "Verdimillious",
+      "element": "nature",
+      "mpCosts": [
+        6,
+        10,
+        18
+      ],
+      "powers": [
+        34,
+        56,
+        92
+      ],
+      "description": "Green Sparks Charm — electric-emerald burst strong vs magical pests."
+    },
+    "incendio": {
+      "id": "incendio",
+      "name": "Incendio",
+      "element": "fire",
+      "mpCosts": [
+        10,
+        20,
+        40
+      ],
+      "powers": [
+        48,
+        84,
+        138
+      ],
+      "description": "Fire-Making Spell — engulfs Devil's Snare, webs, and venomous plants!"
+    },
+    "petrificus_totalus": {
+      "id": "petrificus_totalus",
+      "name": "Petrificus Totalus",
+      "element": "ice_bind",
+      "mpCosts": [
+        20,
+        30,
+        40
+      ],
+      "powers": [
+        58,
+        92,
+        132
+      ],
+      "effect": "stun",
+      "description": "Full Body-Bind Curse — heavy damage with high chance to freeze target."
+    },
+    "mucus_adnauseam": {
+      "id": "mucus_adnauseam",
+      "name": "Mucus Adnauseam",
+      "element": "jinx",
+      "mpCosts": [
+        10,
+        20,
+        30
+      ],
+      "powers": [
+        42,
+        70,
+        105
+      ],
+      "effect": "weaken",
+      "description": "Curse of the Bogies — saps enemy strength and defense."
+    },
+    "skurge": {
+      "id": "skurge",
+      "name": "Skurge",
+      "element": "cleanse",
+      "mpCosts": [
+        6,
+        12,
+        18
+      ],
+      "powers": [
+        36,
+        62,
+        90
+      ],
+      "description": "Scouring Charm — dissolves sticky ectoplasm barriers and spectral slime."
+    },
+    "expelliarmus": {
+      "id": "expelliarmus",
+      "name": "Expelliarmus",
+      "element": "disarm",
+      "mpCosts": [
+        8,
+        16,
+        26
+      ],
+      "powers": [
+        46,
+        78,
+        118
+      ],
+      "effect": "weaken",
+      "description": "Disarming Charm — signature dueling spell against rival wizards!"
+    },
+    "fumos": {
+      "id": "fumos",
+      "name": "Fumos",
+      "element": "smoke",
+      "mpCosts": [
+        4,
+        20,
+        30
+      ],
+      "powers": [
+        20,
+        48,
+        72
+      ],
+      "effect": "shield",
+      "description": "Defensive Smoke-Screen — cloaks the party to reduce incoming damage."
+    }
+  },
+  "ronAbilities": [
+    {
+      "id": "scabbers_gnaw",
+      "name": "Gnaw",
+      "mpCost": 0,
+      "power": 24,
+      "effect": "damage",
+      "description": "Scabbers leaps forward for a sharp, armor-piercing bite (0 MP)."
+    },
+    {
+      "id": "scabbers_packrat",
+      "name": "Packrat",
+      "mpCost": 3,
+      "power": 28,
+      "effect": "steal_damage",
+      "description": "Scabbers scratches the foe and pilfers extra Sickles!"
+    },
+    {
+      "id": "scabbers_cheese",
+      "name": "Cut the Cheese",
+      "mpCost": 5,
+      "power": 22,
+      "effect": "debuff_def",
+      "description": "Pungent rat cloud lowers enemy Defense for the duel."
+    },
+    {
+      "id": "scabbers_ratnip",
+      "name": "Ratnip",
+      "mpCost": 6,
+      "power": 46,
+      "effect": "multi_bite",
+      "description": "Hyperactive three-hit Scabbers flurry!"
+    },
+    {
+      "id": "scabbers_plague",
+      "name": "Black Death",
+      "mpCost": 8,
+      "power": 58,
+      "effect": "poison",
+      "description": "Fierce venomous chomp dealing heavy rat damage."
+    }
+  ],
+  "hermioneAbilities": [
+    {
+      "id": "lecture_careful",
+      "name": "Be Careful!",
+      "mpCost": 6,
+      "power": 32,
+      "effect": "party_heal_def",
+      "description": "Heals all party members (+32 HP) and raises Defense."
+    },
+    {
+      "id": "lecture_wand",
+      "name": "Proper Wand Techniques",
+      "mpCost": 8,
+      "power": 0,
+      "effect": "boost_magic",
+      "description": "\"Swish and flick!\" Boosts the party's next spell & combo damage by 35%!"
+    },
+    {
+      "id": "lecture_more_careful",
+      "name": "Be Even More Careful!",
+      "mpCost": 10,
+      "power": 55,
+      "effect": "party_mp_shield",
+      "description": "Restores +55 HP and +8 MP across the entire party."
+    },
+    {
+      "id": "lecture_know_better",
+      "name": "You Should Know Better!",
+      "mpCost": 12,
+      "power": 54,
+      "effect": "stun_scold",
+      "description": "Stern Prefect-worthy scolding that damages and stuns the enemy!"
+    }
+  ],
+  "items": {
+    "wiggenweld_potion": {
+      "id": "wiggenweld_potion",
+      "name": "Wiggenweld Potion",
+      "category": "Potions",
+      "description": "Restores 50 HP to a party member.",
+      "healHp": 50,
+      "price": 12
+    },
+    "mega_wiggenweld": {
+      "id": "mega_wiggenweld",
+      "name": "Grand Wiggenweld",
+      "category": "Potions",
+      "description": "Restores 130 HP to a party member.",
+      "healHp": 130,
+      "price": 28
+    },
+    "pepperup_potion": {
+      "id": "pepperup_potion",
+      "name": "Pepperup Potion",
+      "category": "Potions",
+      "description": "Steaming draught that restores 20 MP.",
+      "healMp": 20,
+      "price": 15
+    },
+    "phoenix_draught": {
+      "id": "phoenix_draught",
+      "name": "Mandrake Restorative",
+      "category": "Potions",
+      "description": "Revives a fainted ally and restores 100 HP + 15 MP.",
+      "healHp": 100,
+      "healMp": 15,
+      "revive": true,
+      "price": 35
+    },
+    "chocolate_frog": {
+      "id": "chocolate_frog",
+      "name": "Chocolate Frog",
+      "category": "Candies",
+      "description": "Sweet spellbound treat restoring 35 HP and 8 MP.",
+      "healHp": 35,
+      "healMp": 8,
+      "price": 10
+    },
+    "bertie_beans": {
+      "id": "bertie_beans",
+      "name": "Bertie Bott's Beans",
+      "category": "Candies",
+      "description": "Every Flavour Beans! Restores 22 HP and 14 MP.",
+      "healHp": 22,
+      "healMp": 14,
+      "price": 10
+    },
+    "pumpkin_pasty": {
+      "id": "pumpkin_pasty",
+      "name": "Pumpkin Pasty",
+      "category": "Candies",
+      "description": "Trolley favorite restoring 65 HP.",
+      "healHp": 65,
+      "price": 14
+    },
+    "cauldron_cake": {
+      "id": "cauldron_cake",
+      "name": "Cauldron Cake",
+      "category": "Candies",
+      "description": "Rich magical cake restoring 45 HP and 12 MP.",
+      "healHp": 45,
+      "healMp": 12,
+      "price": 16
+    },
+    "book_spells_g1": {
+      "id": "book_spells_g1",
+      "name": "Book of Spells Gr.1",
+      "category": "Books",
+      "description": "Miranda Goshawk's tome. Upgrades Vermillious to Duo!",
+      "teachesSpellId": "vermillious",
+      "teachesSpellTier": 2
+    },
+    "book_curses": {
+      "id": "book_curses",
+      "name": "Curses & Counters",
+      "category": "Books",
+      "description": "Vindictus Viridian's guide. Upgrades Flipendo to Tria!",
+      "teachesSpellId": "flipendo",
+      "teachesSpellTier": 3
+    },
+    "katie_spellbook": {
+      "id": "katie_spellbook",
+      "name": "Katie Bell's Tome",
+      "category": "Books",
+      "description": "Unlocks Petrificus Totalus (Full Body-Bind)!",
+      "teachesSpellId": "petrificus_totalus",
+      "teachesSpellTier": 1
+    },
+    "book_incendio": {
+      "id": "book_incendio",
+      "name": "Pyromancy Folio",
+      "category": "Books",
+      "description": "Unlocks or upgrades Incendio fire magic!",
+      "teachesSpellId": "incendio",
+      "teachesSpellTier": 2
+    },
+    "holly_wand": {
+      "id": "holly_wand",
+      "name": "11\" Holly Wand",
+      "category": "Misc",
+      "description": "Phoenix feather core from Ollivanders (+8 ATK).",
+      "equipSlot": "wand",
+      "atkBonus": 8
+    },
+    "winter_cloak": {
+      "id": "winter_cloak",
+      "name": "Hogwarts Robes",
+      "category": "Misc",
+      "description": "Enchanted protective school robes (+8 DEF).",
+      "equipSlot": "robe",
+      "defBonus": 8
+    },
+    "dragonhide_boots": {
+      "id": "dragonhide_boots",
+      "name": "Dragonhide Boots",
+      "category": "Misc",
+      "description": "Sturdy dungeon boots (+5 DEF, +5 SPD).",
+      "equipSlot": "boots",
+      "defBonus": 5,
+      "spdBonus": 5
+    },
+    "invisibility_cloak": {
+      "id": "invisibility_cloak",
+      "name": "Invisibility Cloak",
+      "category": "Misc",
+      "description": "James Potter's silvery heirloom (+12 DEF, +6 SPD).",
+      "equipSlot": "accessory",
+      "defBonus": 12,
+      "spdBonus": 6
+    },
+    "gryffindor_sword": {
+      "id": "gryffindor_sword",
+      "name": "Sword of Gryffindor",
+      "category": "Misc",
+      "description": "Goblin-wrought silver blade (+28 ATK, slays the Basilisk!).",
+      "equipSlot": "wand",
+      "atkBonus": 28
+    }
+  },
+  "wizardCards": [
+    {
+      "id": "card_merlin",
+      "number": 1,
+      "name": "Merlin",
+      "title": "Prince of Enchanters",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 Max MP",
+      "lore": "Most famous wizard of all time; founder of the Order of Merlin."
+    },
+    {
+      "id": "card_gryffindor",
+      "number": 2,
+      "name": "Godric Gryffindor",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 ATK",
+      "lore": "famed duelist who prized courage and forged the ruby-hilted sword."
+    },
+    {
+      "id": "card_ravenclaw",
+      "number": 3,
+      "name": "Rowena Ravenclaw",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+4 Max MP",
+      "lore": "Brilliant witch famed for wit, wisdom, and Hogwarts shifting floorplan."
+    },
+    {
+      "id": "card_hufflepuff",
+      "number": 4,
+      "name": "Helga Hufflepuff",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+8 Max HP",
+      "lore": "Brought people from all walks of life together with famed food charms."
+    },
+    {
+      "id": "card_slytherin",
+      "number": 5,
+      "name": "Salazar Slytherin",
+      "title": "Co-Founder of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Founders",
+      "passiveDesc": "+3 ATK, +2 SPD",
+      "lore": "Renowned Parselmouth who built a hidden Chamber beneath the school."
+    },
+    {
+      "id": "card_dumbledore",
+      "number": 6,
+      "name": "Albus Dumbledore",
+      "title": "Headmaster of Hogwarts",
+      "rarity": "rare",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+6 Max HP, +4 MP",
+      "lore": "Defeated Grindelwald in 1945 and discovered the 12 uses of dragon blood."
+    },
+    {
+      "id": "card_flamel",
+      "number": 7,
+      "name": "Nicolas Flamel",
+      "title": "Master Alchemist",
+      "rarity": "uncommon",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+6 Max HP",
+      "lore": "Only known maker of the Sorcerer's Stone and Elixir of Life."
+    },
+    {
+      "id": "card_paracelsus",
+      "number": 8,
+      "name": "Paracelsus",
+      "title": "Alchemical Pioneer",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 DEF",
+      "lore": "Renaissance genius credited with discovering Parseltongue notes."
+    },
+    {
+      "id": "card_agrippa",
+      "number": 9,
+      "name": "Cornelius Agrippa",
+      "title": "Author of Occult Tomes",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 Max MP",
+      "lore": "Celebrated wizard imprisoned by Muggles for his magical writings."
+    },
+    {
+      "id": "card_ptolemy",
+      "number": 10,
+      "name": "Ptolemy",
+      "title": "Astronomer Wizard",
+      "rarity": "common",
+      "setGroup": "Alchemists",
+      "passiveDesc": "+2 SPD",
+      "lore": "Mapped the stars and elusive planetary potion alignments."
+    },
+    {
+      "id": "card_morgana",
+      "number": 11,
+      "name": "Morgan le Fay",
+      "title": " Queen of Avalon",
+      "rarity": "uncommon",
+      "setGroup": "Duelists",
+      "passiveDesc": "+3 ATK",
+      "lore": "Bird Animagus skilled in healing magic and dark counter-charms."
+    },
+    {
+      "id": "card_circe",
+      "number": 12,
+      "name": "Circe",
+      "title": "Enchantress of Aeaea",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+2 ATK",
+      "lore": "Delighted in transfiguring lost sailors into harmless piglets."
+    },
+    {
+      "id": "card_cliodna",
+      "number": 13,
+      "name": "Cliodna",
+      "title": "Irish Druidess",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+3 Max HP",
+      "lore": "Discovered the properties of Moondew with her trio of songbirds."
+    },
+    {
+      "id": "card_wendelin",
+      "number": 14,
+      "name": "Wendelin the Weird",
+      "title": "Medieval Witch",
+      "rarity": "common",
+      "setGroup": "Duelists",
+      "passiveDesc": "+2 DEF",
+      "lore": "Used Flame-Freezing Charms to enjoy tickling fires 47 times."
+    },
+    {
+      "id": "card_bowman",
+      "number": 15,
+      "name": "Bowman Wright",
+      "title": "Forger of the Golden Snitch",
+      "rarity": "uncommon",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+3 SPD",
+      "lore": "Metal-charmer from Godric's Hollow who invented the Golden Snitch."
+    },
+    {
+      "id": "card_gwenog",
+      "number": 16,
+      "name": "Gwenog Jones",
+      "title": "Holyhead Harpies Captain",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+2 ATK",
+      "lore": "Fearsome Beater who led the Harpies to storied victories."
+    },
+    {
+      "id": "card_roderick",
+      "number": 17,
+      "name": "Roderick Plumpton",
+      "title": "England Seeker",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+3 SPD",
+      "lore": "Caught the Snitch in three and a half seconds using the Plumpton Pass."
+    },
+    {
+      "id": "card_joscelind",
+      "number": 18,
+      "name": "Joscelind Wadcock",
+      "title": "Puddlemere Chaser",
+      "rarity": "common",
+      "setGroup": "Quidditch",
+      "passiveDesc": "+2 ATK",
+      "lore": "Held the British Quidditch scoring record of the twentieth century."
+    },
+    {
+      "id": "card_newt",
+      "number": 19,
+      "name": "Newt Scamander",
+      "title": "Magizoologist",
+      "rarity": "uncommon",
+      "setGroup": "Beasts",
+      "passiveDesc": "+5 Max HP",
+      "lore": "Author of Fantastic Beasts and Where to Find Them."
+    },
+    {
+      "id": "card_herpo",
+      "number": 20,
+      "name": "Herpo the Foul",
+      "title": "Creator of the Basilisk",
+      "rarity": "uncommon",
+      "setGroup": "Beasts",
+      "passiveDesc": "+3 ATK",
+      "lore": "Ancient Greek Parselmouth who hatched the first Basilisk."
+    },
+    {
+      "id": "card_bertie",
+      "number": 21,
+      "name": "Bertie Bott",
+      "title": "Confectioner Inventor",
+      "rarity": "common",
+      "setGroup": "Beasts",
+      "passiveDesc": "+4 Max HP",
+      "lore": "Created Every Flavour Beans by mistake while experimenting with socks."
+    },
+    {
+      "id": "card_hengist",
+      "number": 22,
+      "name": "Hengist of Woodcroft",
+      "title": "Founder of Hogsmeade",
+      "rarity": "common",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+3 Max HP",
+      "lore": "Established the all-wizarding village of Hogsmeade near Hogwarts."
+    },
+    {
+      "id": "card_armando",
+      "number": 23,
+      "name": "Armando Dippet",
+      "title": "Former Headmaster",
+      "rarity": "uncommon",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+3 Max MP",
+      "lore": "Headmaster of Hogwarts fifty years ago when the Chamber first opened."
+    },
+    {
+      "id": "card_lockhart",
+      "number": 24,
+      "name": "Gilderoy Lockhart",
+      "title": "Five-Time Witch Weekly Winner",
+      "rarity": "uncommon",
+      "setGroup": "Headmasters",
+      "passiveDesc": "+2 SPD",
+      "lore": "Order of Merlin, Third Class, famed for his dazzling smile."
+    }
+  ],
+  "cardCombos": [
+    {
+      "id": "combo_alchemist_spark",
+      "name": "Alchemist Spark",
+      "cardIds": [
+        "card_agrippa",
+        "card_ptolemy",
+        "card_paracelsus"
+      ],
+      "power": 75,
+      "restoreAllMp": 10,
+      "description": "Unleashes an alchemical burst for heavy damage and +10 MP to the party."
+    },
+    {
+      "id": "combo_charm_chorus",
+      "name": "Druid Charm Chorus",
+      "cardIds": [
+        "card_circe",
+        "card_cliodna",
+        "card_wendelin"
+      ],
+      "power": 68,
+      "healAllHp": 45,
+      "description": "Ancient witch trio strikes enemies while healing the entire party +45 HP."
+    },
+    {
+      "id": "combo_quidditch_blitz",
+      "name": "Plumpton Blitz",
+      "cardIds": [
+        "card_gwenog",
+        "card_roderick",
+        "card_joscelind"
+      ],
+      "power": 92,
+      "stunEnemy": true,
+      "description": "Bludger & Snitch barrage that deals massive damage and stuns the target!"
+    },
+    {
+      "id": "combo_sweet_elixir",
+      "name": "Elixir Confection",
+      "cardIds": [
+        "card_flamel",
+        "card_bertie",
+        "card_hengist"
+      ],
+      "power": 60,
+      "healAllHp": 90,
+      "restoreAllMp": 18,
+      "description": "Flamel's restorative formula heals +90 HP and +18 MP across all allies."
+    },
+    {
+      "id": "combo_beast_tamer",
+      "name": "Magizoology Surge",
+      "cardIds": [
+        "card_newt",
+        "card_herpo",
+        "card_cliodna"
+      ],
+      "power": 110,
+      "stunEnemy": true,
+      "description": "Commands magical beasts for 110 base power and stuns monstrous foes."
+    },
+    {
+      "id": "combo_snitch_glory",
+      "name": "Golden Snitch Dive",
+      "cardIds": [
+        "card_bowman",
+        "card_roderick",
+        "card_dumbledore"
+      ],
+      "power": 128,
+      "description": "Rare Dumbledore stays safe while Bowman & Roderick deal 128 aerial damage!"
+    },
+    {
+      "id": "combo_avalon_tempest",
+      "name": "Tempest of Avalon",
+      "cardIds": [
+        "card_merlin",
+        "card_morgana",
+        "card_circe"
+      ],
+      "power": 140,
+      "restoreAllMp": 15,
+      "description": "Merlin (Rare, preserved) & Morgana call down arcane lightning!"
+    },
+    {
+      "id": "combo_headmaster_aegis",
+      "name": "Hogwarts Headmaster Aegis",
+      "cardIds": [
+        "card_dumbledore",
+        "card_armando",
+        "card_hengist"
+      ],
+      "power": 115,
+      "healAllHp": 110,
+      "description": "Dumbledore (Rare, preserved) shields the party (+110 HP) and blasts dark foes."
+    },
+    {
+      "id": "combo_founders_blade",
+      "name": "Founders' Valor",
+      "cardIds": [
+        "card_gryffindor",
+        "card_ravenclaw",
+        "card_hufflepuff"
+      ],
+      "power": 175,
+      "healAllHp": 80,
+      "description": "ALL 3 RARE CARDS PRESERVED! Legendary Founders strike for 175 damage + 80 HP heal!"
+    },
+    {
+      "id": "combo_hogwarts_eternal",
+      "name": "Four Houses United",
+      "cardIds": [
+        "card_gryffindor",
+        "card_slytherin",
+        "card_dumbledore"
+      ],
+      "power": 210,
+      "stunEnemy": true,
+      "description": "ALL 3 RARE CARDS PRESERVED! Ultimate Hogwarts judgment (210 power + Stun)!"
+    }
+  ],
+  "enemies": {
+    "garden_gnome": {
+      "id": "garden_gnome",
+      "name": "Burrow Gnome",
+      "maxHp": 32,
+      "atk": 11,
+      "def": 4,
+      "spd": 12,
+      "xpReward": 24,
+      "sicklesReward": 8,
+      "weaknesses": [
+        "force",
+        "nature"
+      ],
+      "spriteType": "gnome",
+      "primaryColor": "#a16207",
+      "secondaryColor": "#dc2626",
+      "dropCardIds": [
+        "card_wendelin",
+        "card_cliodna"
+      ],
+      "lore": "Stubborn potato-shaped garden pest around The Burrow."
+    },
+    "giant_rat": {
+      "id": "giant_rat",
+      "name": "Knockturn Sewer Rat",
+      "maxHp": 38,
+      "atk": 13,
+      "def": 5,
+      "spd": 13,
+      "xpReward": 28,
+      "sicklesReward": 10,
+      "weaknesses": [
+        "force",
+        "fire"
+      ],
+      "spriteType": "rat",
+      "primaryColor": "#57534e",
+      "secondaryColor": "#f87171",
+      "dropCardIds": [
+        "card_circe",
+        "card_bertie"
+      ],
+      "lore": "Fierce alley rodent lurking behind Borgin and Burkes."
+    },
+    "egg_beater": {
+      "id": "egg_beater",
+      "name": "Enchanted EggBeater",
+      "maxHp": 64,
+      "atk": 17,
+      "def": 8,
+      "spd": 14,
+      "xpReward": 44,
+      "sicklesReward": 15,
+      "weaknesses": [
+        "force",
+        "cleanse"
+      ],
+      "spriteType": "pixie",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#e0f2fe",
+      "dropCardIds": [
+        "card_gwenog",
+        "card_joscelind"
+      ],
+      "lore": "Canonical CoS GBC animated kitchen contraption gone haywire!"
+    },
+    "armored_suit": {
+      "id": "armored_suit",
+      "name": "Cursed Suit of Armor",
+      "maxHp": 110,
+      "atk": 23,
+      "def": 15,
+      "spd": 11,
+      "xpReward": 68,
+      "sicklesReward": 22,
+      "weaknesses": [
+        "fire",
+        "disarm"
+      ],
+      "spriteType": "armor",
+      "primaryColor": "#94a3b8",
+      "secondaryColor": "#e2e8f0",
+      "dropCardIds": [
+        "card_bowman",
+        "card_roderick"
+      ],
+      "lore": "Heavy dungeon plate animated by stray jinxes."
+    },
+    "venomous_tentacula": {
+      "id": "venomous_tentacula",
+      "name": "Venomous Tentacular",
+      "maxHp": 145,
+      "atk": 26,
+      "def": 13,
+      "spd": 12,
+      "xpReward": 84,
+      "sicklesReward": 25,
+      "weaknesses": [
+        "fire",
+        "cleanse"
+      ],
+      "spriteType": "plant",
+      "primaryColor": "#15803d",
+      "secondaryColor": "#c084fc",
+      "dropCardIds": [
+        "card_flamel",
+        "card_newt"
+      ],
+      "lore": "Greenhouse predator weak to Incendio and Vermillious."
+    },
+    "forest_spider": {
+      "id": "forest_spider",
+      "name": "Acromantula Broodling",
+      "maxHp": 135,
+      "atk": 28,
+      "def": 12,
+      "spd": 17,
+      "xpReward": 88,
+      "sicklesReward": 24,
+      "weaknesses": [
+        "fire",
+        "light"
+      ],
+      "spriteType": "spider",
+      "primaryColor": "#18181b",
+      "secondaryColor": "#ef4444",
+      "dropCardIds": [
+        "card_herpo",
+        "card_morgana"
+      ],
+      "lore": "Offspring of Aragog swarming the Forbidden Forest hollow."
+    },
+    "whomping_willow": {
+      "id": "whomping_willow",
+      "name": "Whomping Willow",
+      "maxHp": 100,
+      "atk": 22,
+      "def": 10,
+      "spd": 9,
+      "xpReward": 120,
+      "sicklesReward": 40,
+      "weaknesses": [
+        "fire",
+        "force"
+      ],
+      "spriteType": "willow",
+      "primaryColor": "#3f6212",
+      "secondaryColor": "#78350f",
+      "isBoss": true,
+      "lore": "BOSS (100 HP): Violent ancient tree on the Hogwarts grounds."
+    },
+    "draco_duelist": {
+      "id": "draco_duelist",
+      "name": "Draco Malfoy (Duel)",
+      "maxHp": 300,
+      "atk": 30,
+      "def": 16,
+      "spd": 17,
+      "xpReward": 220,
+      "sicklesReward": 75,
+      "weaknesses": [
+        "disarm",
+        "force",
+        "jinx"
+      ],
+      "spriteType": "wizard_duelist",
+      "primaryColor": "#065f46",
+      "secondaryColor": "#fde047",
+      "isBoss": true,
+      "lore": "BOSS (300 HP): Slytherin rival conjuring Serpensortia! Weak to Expelliarmus & Flipendo."
+    },
+    "crabbe_duel": {
+      "id": "crabbe_duel",
+      "name": "Vincent Crabbe",
+      "maxHp": 250,
+      "atk": 28,
+      "def": 16,
+      "spd": 10,
+      "xpReward": 150,
+      "sicklesReward": 40,
+      "weaknesses": [
+        "ice_bind",
+        "disarm",
+        "jinx"
+      ],
+      "spriteType": "wizard_duelist",
+      "primaryColor": "#14532d",
+      "secondaryColor": "#78350f",
+      "isBoss": true,
+      "lore": "BOSS (250 HP): Slytherin muscle guarding the dungeon corridor."
+    },
+    "goyle_duel": {
+      "id": "goyle_duel",
+      "name": "Gregory Goyle",
+      "maxHp": 275,
+      "atk": 30,
+      "def": 17,
+      "spd": 9,
+      "xpReward": 165,
+      "sicklesReward": 45,
+      "weaknesses": [
+        "ice_bind",
+        "disarm",
+        "force"
+      ],
+      "spriteType": "wizard_duelist",
+      "primaryColor": "#064e3b",
+      "secondaryColor": "#451a03",
+      "isBoss": true,
+      "lore": "BOSS (275 HP): Heavy Slytherin bruiser vulnerable to Petrificus Totalus."
+    },
+    "aragog_boss": {
+      "id": "aragog_boss",
+      "name": "Aragog",
+      "maxHp": 390,
+      "atk": 42,
+      "def": 18,
+      "spd": 15,
+      "xpReward": 340,
+      "sicklesReward": 110,
+      "weaknesses": [
+        "fire",
+        "light"
+      ],
+      "spriteType": "aragog",
+      "primaryColor": "#27272a",
+      "secondaryColor": "#dc2626",
+      "isBoss": true,
+      "specialRule": "fixed_80_strike",
+      "lore": "BOSS (390 HP): Blind Acromantula patriarch capable of 80-damage Venom Strikes! Weak to Incendio."
+    },
+    "lockhart_boss": {
+      "id": "lockhart_boss",
+      "name": "Gilderoy Lockhart",
+      "maxHp": 500,
+      "atk": 34,
+      "def": 18,
+      "spd": 16,
+      "xpReward": 390,
+      "sicklesReward": 130,
+      "weaknesses": [
+        "disarm",
+        "force",
+        "ice_bind"
+      ],
+      "spriteType": "lockhart",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#facc15",
+      "isBoss": true,
+      "lore": "BOSS (500 HP): Fraudulent celebrity wizard wielding Ron's fractured wand! Disarm him with Expelliarmus!"
+    },
+    "the_basilisk": {
+      "id": "the_basilisk",
+      "name": "The Basilisk",
+      "maxHp": 720,
+      "atk": 46,
+      "def": 22,
+      "spd": 19,
+      "xpReward": 750,
+      "sicklesReward": 250,
+      "weaknesses": [
+        "sword"
+      ],
+      "spriteType": "basilisk",
+      "primaryColor": "#059669",
+      "secondaryColor": "#facc15",
+      "isBoss": true,
+      "specialRule": "basilisk_no_spells",
+      "lore": "FINAL BOSS (720 HP): King of Serpents! Standard wand spells bounce off its scales — strike with Gryffindor's Sword, Card Combos & Fawkes!"
+    }
+  },
+  "minigames": [
+    {
+      "id": "degnome_garden",
+      "name": "De-gnome the Garden",
+      "chapterNumber": 1,
+      "mechanic": "whack_lasso",
+      "themeColor": "#365314",
+      "accentColor": "#facc15",
+      "instructions": "Move the reticle over popping garden gnomes and press A to snatch them before they duck underground!",
+      "controlsHint": "D-Pad: Aim Reticle • A: Snatch Gnome",
+      "durationSec": 25,
+      "targets": {
+        "easy": 80,
+        "medium": 135,
+        "hard": 195
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.5
+      },
+      "rewardSickles": 25
+    },
+    {
+      "id": "throw_gnomes",
+      "name": "Throw the Gnomes",
+      "chapterNumber": 1,
+      "mechanic": "tactical_aim",
+      "themeColor": "#14532d",
+      "accentColor": "#fb923c",
+      "instructions": "Line up your spin lane and tap A when the power bar peaks to hurl dizzy gnomes past the paddock fence!",
+      "controlsHint": "LEFT/RIGHT: Angle • A: Spin & Release",
+      "durationSec": 25,
+      "targets": {
+        "easy": 85,
+        "medium": 140,
+        "hard": 200
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.45
+      },
+      "rewardSickles": 25
+    },
+    {
+      "id": "flying_anglia",
+      "name": "The Flying Anglia",
+      "chapterNumber": 2,
+      "mechanic": "rail_switch",
+      "themeColor": "#0c4a6e",
+      "accentColor": "#38bdf8",
+      "instructions": "Pilot Mr. Weasley's turquoise Ford Anglia across 3 cloud lanes, collecting stars and dodging storm flocks!",
+      "controlsHint": "UP/DOWN: Cloud Lane • A: Booster Hop",
+      "durationSec": 26,
+      "targets": {
+        "easy": 85,
+        "medium": 140,
+        "hard": 200
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.2,
+        "hard": 1.55
+      },
+      "rewardSickles": 30
+    },
+    {
+      "id": "quidditch_b2",
+      "name": "Quidditch",
+      "chapterNumber": 3,
+      "mechanic": "aerial_catch",
+      "themeColor": "#064e3b",
+      "accentColor": "#fde047",
+      "instructions": "Outfly Draco's Nimbus 2001 and dodge Dobby's Rogue Bludger to snatch the Golden Snitch!",
+      "controlsHint": "D-Pad: Fly • A: Seeker Burst",
+      "durationSec": 28,
+      "targets": {
+        "easy": 95,
+        "medium": 150,
+        "hard": 215
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.25,
+        "hard": 1.6
+      },
+      "rewardSickles": 35
+    },
+    {
+      "id": "grab_pixies",
+      "name": "Grab the Pixies",
+      "chapterNumber": 3,
+      "mechanic": "whack_lasso",
+      "themeColor": "#1e3a8a",
+      "accentColor": "#60a5fa",
+      "instructions": "Aim your wand reticle and zap darting Cornish Pixies before they wreck Lockhart's classroom!",
+      "controlsHint": "D-Pad: Aim Wand • A: Freeze Pixie",
+      "durationSec": 26,
+      "targets": {
+        "easy": 85,
+        "medium": 140,
+        "hard": 205
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.2,
+        "hard": 1.55
+      },
+      "rewardSickles": 30
+    },
+    {
+      "id": "headless_bowling",
+      "name": "Headless Bowling",
+      "chapterNumber": 3,
+      "mechanic": "tactical_aim",
+      "themeColor": "#312e81",
+      "accentColor": "#c084fc",
+      "instructions": "Aim down Sir Nearly-Headless Nick's Deathday Dungeon alley and bowl spectral strikes!",
+      "controlsHint": "LEFT/RIGHT: Position • A: Bowl",
+      "durationSec": 26,
+      "targets": {
+        "easy": 85,
+        "medium": 140,
+        "hard": 195
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.15,
+        "hard": 1.45
+      },
+      "rewardSickles": 30
+    },
+    {
+      "id": "transfiguration_challenge",
+      "name": "Transfiguration Challenge",
+      "chapterNumber": 4,
+      "mechanic": "rhythm_spell",
+      "themeColor": "#451a03",
+      "accentColor": "#fbbf24",
+      "instructions": "Match Professor McGonagall's transfiguration wand symbols right as they cross the golden glyph!",
+      "controlsHint": "LEFT / UP / RIGHT / A: Cast Glyph",
+      "durationSec": 26,
+      "targets": {
+        "easy": 90,
+        "medium": 145,
+        "hard": 205
+      },
+      "speedMultiplier": {
+        "easy": 0.85,
+        "medium": 1.18,
+        "hard": 1.5
+      },
+      "rewardSickles": 35
+    },
+    {
+      "id": "flitwick_boogaloo",
+      "name": "Flitwick Boogaloo",
+      "chapterNumber": 4,
+      "mechanic": "rhythm_spell",
+      "themeColor": "#4c1d95",
+      "accentColor": "#34d399",
+      "instructions": "Keep groove with Professor Flitwick's funky CCC chest dance notes to rack up streak bonuses!",
+      "controlsHint": "LEFT / UP / RIGHT / A: Groove Step",
+      "durationSec": 28,
+      "targets": {
+        "easy": 95,
+        "medium": 150,
+        "hard": 215
+      },
+      "speedMultiplier": {
+        "easy": 0.9,
+        "medium": 1.22,
+        "hard": 1.55
+      },
+      "rewardSickles": 40
+    }
+  ]
+}
