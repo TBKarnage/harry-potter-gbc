@@ -291,6 +291,119 @@ button {
   color: rgba(255, 255, 255, 0.88);
 }
 
+/* Physical GBC Shell Wrapper (holds side Volume Wheel & Power Switch) */
+.gbc-shell-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gbc-side-volume-wheel {
+  position: absolute;
+  left: -13px;
+  top: 256px;
+  width: 14px;
+  height: 58px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+}
+
+.gbc-volume-knurl {
+  width: 11px;
+  height: 50px;
+  border-radius: 5px 0 0 5px;
+  border: 1.5px solid #0e0f14;
+  border-right: none;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      #3b3e4b 0px,
+      #3b3e4b 2px,
+      #16181f 2px,
+      #16181f 5px
+    );
+  box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.55), inset 1px 0 2px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.gbc-volume-input {
+  position: absolute;
+  inset: -4px -8px;
+  width: 58px;
+  height: 28px;
+  margin: 0;
+  opacity: 0;
+  cursor: ns-resize;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  z-index: 4;
+}
+
+.gbc-side-power-switch {
+  position: absolute;
+  right: -12px;
+  top: 76px;
+  width: 13px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.power-switch-nub {
+  width: 10px;
+  height: 22px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #3c3f4d, #1e2028);
+  border: 1.5px solid #0d0e13;
+  border-left: none;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5), inset -1px 0 1px rgba(255, 255, 255, 0.18);
+  transform: translateY(6px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.gbc-side-power-switch.is-on .power-switch-nub {
+  transform: translateY(-6px);
+  background: linear-gradient(180deg, #52576a, #272936);
+}
+
+.gbc-side-hw-tag {
+  position: absolute;
+  bottom: -13px;
+  font-size: 0.42rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--parchment-muted);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.gbc-vol-toast {
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(12, 14, 22, 0.94);
+  border: 1px solid var(--brass-gold);
+  color: var(--brass-bright);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Physical GBC Shell */
 .gbc-shell {
   position: relative;
@@ -333,26 +446,33 @@ button {
   position: relative;
   background: linear-gradient(165deg, #272932, #181920);
   border-radius: 11px 11px 28px 11px;
-  padding: 10px 18px 8px 28px;
+  padding: 10px 14px 8px 36px;
   border: 2px solid rgba(0, 0, 0, 0.55);
   box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
 }
 
+/* Authentic Upper-Left Horizontal GBC POWER LED & Waves */
 .gbc-power-indicator {
   position: absolute;
-  left: 6px;
-  top: 42%;
+  left: 5px;
+  top: 28%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
+}
+
+.power-led-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .power-led {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #3f1d22;
   border: 1px solid #111;
@@ -360,16 +480,23 @@ button {
 
 .power-led.is-on {
   background: #ff2e3d;
-  box-shadow: 0 0 8px #ff2e3d;
+  box-shadow: 0 0 7px #ff2e3d;
+}
+
+.power-waves {
+  font-size: 0.42rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: #9ca3af;
+  line-height: 1;
 }
 
 .power-label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 0.45rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.41rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   color: #9ca3af;
+  line-height: 1;
 }
 
 .gbc-screen-well {
@@ -1559,6 +1686,14 @@ button {
 .handheld-stage.is-fullscreen .bezel-utility-bar {
   margin-bottom: 0;
   flex-shrink: 0;
+}
+
+.handheld-stage.is-fullscreen .gbc-shell-frame {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
 }
 
 .handheld-stage.is-fullscreen .gbc-shell {

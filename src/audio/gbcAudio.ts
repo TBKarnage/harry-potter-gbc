@@ -155,6 +155,7 @@ class GbcApuSynth {
   private stepIdx = 0;
   private loopTimer: number | null = null;
   private noiseBuffer: AudioBuffer | null = null;
+  private volume = 0.8;
 
   public setEnabled(on: boolean): void {
     this.enabled = on;
@@ -163,6 +164,14 @@ class GbcApuSynth {
     } else if (this.currentTrack !== 'none') {
       this.startLoop();
     }
+  }
+
+  public setVolume(v: number): void {
+    this.volume = Math.max(0, Math.min(1, v));
+  }
+
+  public getVolume(): number {
+    return this.volume;
   }
 
   public unlock(): void {
@@ -238,10 +247,11 @@ class GbcApuSynth {
     peakGain: number,
     freqEnd?: number
   ): void {
-    if (!this.enabled) return;
+    if (!this.enabled || this.volume <= 0.005) return;
     this.unlock();
     if (!this.ctx || this.ctx.state !== 'running') return;
     try {
+      const scaledGain = Math.max(0.0002, peakGain * this.volume);
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -251,7 +261,7 @@ class GbcApuSynth {
         osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), now + durationSec);
       }
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.008);
+      gain.gain.linearRampToValueAtTime(scaledGain, now + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
@@ -263,7 +273,7 @@ class GbcApuSynth {
   }
 
   private playPerc(kind: 'tick' | 'kick' | 'snare'): void {
-    if (!this.ctx || !this.noiseBuffer || this.ctx.state !== 'running') return;
+    if (!this.ctx || !this.noiseBuffer || this.ctx.state !== 'running' || this.volume <= 0.005) return;
     try {
       const now = this.ctx.currentTime;
       if (kind === 'kick') {
@@ -274,7 +284,7 @@ class GbcApuSynth {
       src.buffer = this.noiseBuffer;
       const gain = this.ctx.createGain();
       const dur = kind === 'tick' ? 0.028 : 0.075;
-      const vol = kind === 'tick' ? 0.018 : 0.036;
+      const vol = Math.max(0.0002, (kind === 'tick' ? 0.018 : 0.036) * this.volume);
       gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       src.connect(gain);

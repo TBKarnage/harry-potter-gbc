@@ -9,7 +9,7 @@ import battleBgBossUrl from '../assets/scenes/battle_bg_boss.webp';
 import book01LabelUrl from '../assets/book_01_label.webp';
 import book02LabelUrl from '../assets/book_02_label.webp';
 
-// Custom 16-bit/GBC pixel-art character, hero, guest, NPC, mob, and boss sprites
+// Custom 16-bit/GBC pixel-art character, hero, guest, NPC, mob, boss, and prop sprites (40 total!)
 import harrySpriteUrl from '../assets/sprites/harry.webp';
 import ronSpriteUrl from '../assets/sprites/ron.webp';
 import hermioneSpriteUrl from '../assets/sprites/hermione.webp';
@@ -17,6 +17,22 @@ import hagridSpriteUrl from '../assets/sprites/hagrid.webp';
 import fawkesSpriteUrl from '../assets/sprites/fawkes.webp';
 import npcWizardSpriteUrl from '../assets/sprites/npc_wizard.webp';
 import npcWitchSpriteUrl from '../assets/sprites/npc_witch.webp';
+import vernonSpriteUrl from '../assets/sprites/vernon.webp';
+import ollivanderSpriteUrl from '../assets/sprites/ollivander.webp';
+import eeylopsSpriteUrl from '../assets/sprites/eeylops.webp';
+import tomInnkeeperSpriteUrl from '../assets/sprites/tom_innkeeper.webp';
+import griphookSpriteUrl from '../assets/sprites/griphook.webp';
+import flitwickSpriteUrl from '../assets/sprites/flitwick.webp';
+import peevesSpriteUrl from '../assets/sprites/peeves.webp';
+import filchSpriteUrl from '../assets/sprites/filch.webp';
+import quidditchPlayerSpriteUrl from '../assets/sprites/quidditch_player.webp';
+import firenzeSpriteUrl from '../assets/sprites/firenze.webp';
+import dobbySpriteUrl from '../assets/sprites/dobby.webp';
+import ghoulSpriteUrl from '../assets/sprites/ghoul.webp';
+import fluffySpriteUrl from '../assets/sprites/fluffy.webp';
+import flamelTomeSpriteUrl from '../assets/sprites/flamel_tome.webp';
+import wingedKeysSpriteUrl from '../assets/sprites/winged_keys.webp';
+import fordAngliaSpriteUrl from '../assets/sprites/ford_anglia.webp';
 import ratSpriteUrl from '../assets/sprites/rat.webp';
 import gnomeSpriteUrl from '../assets/sprites/gnome.webp';
 import crabSpriteUrl from '../assets/sprites/crab.webp';
@@ -55,6 +71,22 @@ export type SpriteAssetKey =
   | 'fawkes'
   | 'npc_wizard'
   | 'npc_witch'
+  | 'vernon'
+  | 'ollivander'
+  | 'eeylops'
+  | 'tom_innkeeper'
+  | 'griphook'
+  | 'flitwick'
+  | 'peeves'
+  | 'filch'
+  | 'quidditch_player'
+  | 'firenze'
+  | 'dobby'
+  | 'ghoul'
+  | 'fluffy'
+  | 'flamel_tome'
+  | 'winged_keys'
+  | 'ford_anglia'
   | 'rat'
   | 'gnome'
   | 'crab'
@@ -93,6 +125,22 @@ const ASSET_URLS: Record<AnyAssetKey, string> = {
   fawkes: fawkesSpriteUrl,
   npc_wizard: npcWizardSpriteUrl,
   npc_witch: npcWitchSpriteUrl,
+  vernon: vernonSpriteUrl,
+  ollivander: ollivanderSpriteUrl,
+  eeylops: eeylopsSpriteUrl,
+  tom_innkeeper: tomInnkeeperSpriteUrl,
+  griphook: griphookSpriteUrl,
+  flitwick: flitwickSpriteUrl,
+  peeves: peevesSpriteUrl,
+  filch: filchSpriteUrl,
+  quidditch_player: quidditchPlayerSpriteUrl,
+  firenze: firenzeSpriteUrl,
+  dobby: dobbySpriteUrl,
+  ghoul: ghoulSpriteUrl,
+  fluffy: fluffySpriteUrl,
+  flamel_tome: flamelTomeSpriteUrl,
+  winged_keys: wingedKeysSpriteUrl,
+  ford_anglia: fordAngliaSpriteUrl,
   rat: ratSpriteUrl,
   gnome: gnomeSpriteUrl,
   crab: crabSpriteUrl,
@@ -126,7 +174,6 @@ function ensurePreloaded(key: AnyAssetKey): HTMLImageElement | null {
   return img;
 }
 
-// Preload all scene and character/enemy sprite assets immediately
 if (typeof Image !== 'undefined') {
   (Object.keys(ASSET_URLS) as AnyAssetKey[]).forEach((key) => {
     ensurePreloaded(key);
@@ -141,9 +188,6 @@ export function getLoadedAssetImage(key: AnyAssetKey): HTMLImageElement | null {
   return null;
 }
 
-/**
- * Draws a scene image with "cover" aspect-ratio cropping into the target logical rectangle.
- */
 export function drawSceneImageCover(
   ctx: CanvasRenderingContext2D,
   key: SceneAssetKey,
@@ -181,9 +225,6 @@ export function drawSceneImageCover(
   return true;
 }
 
-/**
- * Draws a transparent custom pixel-art character or enemy sprite cleanly into the target rectangle.
- */
 export function drawSpriteAsset(
   ctx: CanvasRenderingContext2D,
   key: SpriteAssetKey,
@@ -211,23 +252,43 @@ export function drawSpriteAsset(
 }
 
 /**
- * Resolves the best custom pixel-art sprite for an overworld NPC by ID or name.
+ * Maps every single Book 1 & Book 2 NPC directly to its dedicated custom pixel-art sprite.
  */
 export function resolveNpcSpriteKey(id: string, name: string): SpriteAssetKey {
   const s = `${id} ${name}`.toLowerCase();
+  if (s.includes('vernon')) return 'vernon';
+  if (s.includes('ollivander')) return 'ollivander';
+  if (s.includes('eeylops')) return 'eeylops';
+  if (s.includes('tom_innkeeper') || s.includes('leaky cauldron')) return 'tom_innkeeper';
+  if (s.includes('griphook')) return 'griphook';
+  if (s.includes('flitwick')) return 'flitwick';
+  if (s.includes('peeves')) return 'peeves';
+  if (s.includes('filch')) return 'filch';
+  if (s.includes('oliver') || s.includes('wood') || s.includes('katie') || s.includes('bell'))
+    return 'quidditch_player';
+  if (s.includes('firenze') || s.includes('centaur')) return 'firenze';
+  if (s.includes('dobby')) return 'dobby';
+  if (s.includes('ghoul')) return 'ghoul';
+  if (s.includes('fluffy')) return 'fluffy';
+  if (s.includes('flamel') || s.includes('restricted') || s.includes('ccc_chest') || s.includes('challenge chest'))
+    return 'flamel_tome';
+  if (s.includes('winged_keys') || s.includes('broom & keys')) return 'winged_keys';
+  if (s.includes('anglia')) return 'ford_anglia';
+  if (s.includes('garden_patch') || s.includes('gnome')) return 'gnome';
+  if (s.includes('pixie')) return 'pixie';
   if (s.includes('hagrid')) return 'hagrid';
-  if (s.includes('ron') || s.includes('fred') || s.includes('george') || s.includes('percy') || s.includes('arthur'))
-    return 'ron';
   if (s.includes('hermione')) return 'hermione';
   if (s.includes('lockhart')) return 'lockhart';
-  if (s.includes('draco') || s.includes('malfoy') || s.includes('crabbe') || s.includes('goyle'))
+  if (s.includes('ron') || s.includes('fred') || s.includes('george') || s.includes('percy'))
+    return 'ron';
+  if (s.includes('draco') || s.includes('malfoy') || s.includes('crabbe') || s.includes('goyle') || s.includes('slytherin guard'))
     return 'wizard_duelist';
   if (s.includes('quirrell')) return 'quirrell';
   if (s.includes('troll')) return 'troll';
   if (s.includes('basilisk')) return 'basilisk';
   if (s.includes('aragog')) return 'aragog';
   if (s.includes('willow')) return 'willow';
-  if (s.includes('fawkes')) return 'fawkes';
+  if (s.includes('fawkes') || s.includes('sorting_hat')) return 'fawkes';
   if (s.includes('snare')) return 'snare';
   if (s.includes('queen')) return 'queen';
   if (s.includes('wraith')) return 'wraith';

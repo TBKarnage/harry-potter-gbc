@@ -659,15 +659,62 @@ function drawCharacterSprite(
   }
 }
 
+function drawParchmentPanel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+  // Subtle dark drop shadow over the overworld
+  ctx.fillStyle = 'rgba(12, 8, 5, 0.55)';
+  ctx.fillRect(0, 0, 160, 144);
+
+  // Aged parchment paper gradient
+  const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+  grad.addColorStop(0, '#f5e7c6');
+  grad.addColorStop(0.55, '#ebd6a7');
+  grad.addColorStop(1, '#dec286');
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, y, w, h);
+
+  // Subtle weathered edge vignette
+  ctx.fillStyle = 'rgba(120, 74, 30, 0.14)';
+  ctx.fillRect(x, y, w, 3);
+  ctx.fillRect(x, y + h - 3, w, 3);
+  ctx.fillRect(x, y, 3, h);
+  ctx.fillRect(x + w - 3, y, 3, h);
+
+  // Faint parchment grain / ruled ledger lines
+  ctx.fillStyle = 'rgba(139, 94, 43, 0.1)';
+  for (let ly = y + 22; ly < y + h - 14; ly += 11) {
+    ctx.fillRect(x + 6, ly, w - 12, 0.6);
+  }
+
+  // Ornate dark walnut & antique-gold double border
+  ctx.strokeStyle = '#4a2c17';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5);
+  ctx.strokeStyle = '#a16207';
+  ctx.lineWidth = 0.75;
+  ctx.strokeRect(x + 3, y + 3, w - 6, h - 6);
+  ctx.lineWidth = 1;
+
+  // Brass corner flourishes
+  ctx.fillStyle = '#7c2d12';
+  ctx.fillRect(x + 2, y + 2, 3, 3);
+  ctx.fillRect(x + w - 5, y + 2, 3, 3);
+  ctx.fillRect(x + 2, y + h - 5, 3, 3);
+  ctx.fillRect(x + w - 5, y + h - 5, 3, 3);
+}
+
 function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewState): void {
   const { cart, save } = state;
   if (!save) return;
 
-  ctx.fillStyle = 'rgba(9, 13, 22, 0.94)';
-  ctx.fillRect(3, 3, 154, 138);
-  ctx.strokeStyle = cart.labelAccent;
-  ctx.strokeRect(3.5, 3.5, 153, 137);
+  drawParchmentPanel(ctx, 3, 3, 154, 138);
 
+  const inkDark = '#26140c';
+  const inkCrimson = '#8b1e24';
+  const inkMuted = '#5c4033';
+  const inkEmerald = '#14532d';
+  const inkRoyal = '#1e3a8a';
+
+  // Hogwarts Ribbon Bookmark Tabs
   const tabs: Array<{ id: PauseTab; label: string }> = [
     { id: 'status', label: 'STAT' },
     { id: 'items', label: 'ITEM' },
@@ -677,14 +724,20 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
   ];
 
   tabs.forEach((t, idx) => {
-    const tx = 6 + idx * 30;
+    const tx = 7 + idx * 29.5;
     const active = state.pauseTab === t.id;
-    ctx.fillStyle = active ? cart.cartridgeColor : '#1e293b';
-    ctx.fillRect(tx, 6, 28, 12);
-    ctx.fillStyle = active ? '#fde047' : '#cbd5e1';
-    setCrispPixelFont(ctx, 6.5, true);
-    ctx.fillText(t.label, tx + 3, 14);
+    ctx.fillStyle = active ? cart.cartridgeColor : '#d9c190';
+    ctx.fillRect(tx, 6.5, 27.5, 11.5);
+    ctx.strokeStyle = active ? '#4a2c17' : '#9a7b4f';
+    ctx.strokeRect(tx + 0.5, 7, 26.5, 10.5);
+    ctx.fillStyle = active ? '#fef3c7' : inkDark;
+    setCrispPixelFont(ctx, 6.4, true);
+    ctx.fillText(t.label, tx + 3, 14.5);
   });
+
+  // Ink divider under tabs
+  ctx.fillStyle = '#8b5e2b';
+  ctx.fillRect(7, 19.5, 146, 1);
 
   if (state.pauseTab === 'status') {
     const memberId = save.activePartyIds[state.pauseMemberIdx % save.activePartyIds.length] ?? 'harry';
@@ -692,31 +745,45 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
     const spec = cart.partyMembers[memberId];
     const stats = computeMemberStats(cart, member, save.folioMagiCounts);
 
-    ctx.fillStyle = '#fde047';
-    setCrispPixelFont(ctx, 7, true);
-    ctx.fillText(`< ${spec.name.toUpperCase()} LV.${member.level} >   ${save.sickles} Sickles`, 8, 29);
+    // Hero parchment portrait on top-right
+    const heroSprite: SpriteAssetKey =
+      memberId === 'ron' ? 'ron' : memberId === 'hermione' ? 'hermione' : 'harry';
+    ctx.fillStyle = 'rgba(139, 94, 43, 0.16)';
+    ctx.fillRect(122, 23, 28, 28);
+    ctx.strokeStyle = '#8b5e2b';
+    ctx.strokeRect(122.5, 23.5, 27, 27);
+    drawSpriteAsset(ctx, heroSprite, 123, 24, 26, 26, false);
 
-    ctx.fillStyle = '#f8fafc';
-    setCrispPixelFont(ctx, 6.5, false);
-    ctx.fillText(`HP: ${member.hp}/${stats.maxHp}   MP: ${member.mp}/${stats.maxMp}`, 8, 39);
-    ctx.fillText(`ATK:${stats.atk}  DEF:${stats.def}  SPD:${stats.spd}  XP:${member.xp}/${xpForNextLevel(member.level)}`, 8, 48);
+    ctx.fillStyle = inkCrimson;
+    setCrispPixelFont(ctx, 7, true);
+    ctx.fillText(`< ${spec.name.toUpperCase()} LV.${member.level} >`, 8, 30);
+    ctx.fillStyle = inkEmerald;
+    setCrispPixelFont(ctx, 6.4, true);
+    ctx.fillText(`${save.sickles} Sickles`, 8, 39);
+
+    ctx.fillStyle = inkDark;
+    setCrispPixelFont(ctx, 6.4, true);
+    ctx.fillText(`HP: ${member.hp}/${stats.maxHp}  MP: ${member.mp}/${stats.maxMp}`, 8, 49);
+    ctx.fillText(`ATK:${stats.atk} DEF:${stats.def} SPD:${stats.spd} XP:${member.xp}/${xpForNextLevel(member.level)}`, 8, 58);
 
     const wandName = member.equipment.wand ? cart.items[member.equipment.wand]?.name : 'Basic Wand';
     const robeName = member.equipment.robe ? cart.items[member.equipment.robe]?.name : 'Plain Robe';
     const accName = member.equipment.accessory ? cart.items[member.equipment.accessory]?.name : 'None';
-    ctx.fillStyle = '#93c5fd';
-    ctx.fillText(`WAND: ${wandName}`, 8, 59);
-    ctx.fillText(`ROBE: ${robeName}`, 8, 68);
-    ctx.fillText(`GEAR: ${accName}`, 8, 77);
+    ctx.fillStyle = inkRoyal;
+    setCrispPixelFont(ctx, 6.3, true);
+    ctx.fillText(`WAND: ${wandName}`, 8, 69);
+    ctx.fillText(`ROBE: ${robeName}`, 8, 78);
+    ctx.fillText(`GEAR: ${accName}`, 8, 87);
 
     if (save.activeGuestId) {
       const gSpec = cart.partyMembers[save.activeGuestId];
-      ctx.fillStyle = '#4ade80';
-      ctx.fillText(`GUEST: ${gSpec?.name ?? save.activeGuestId}`, 8, 87);
+      ctx.fillStyle = inkEmerald;
+      ctx.fillText(`GUEST: ${gSpec?.name ?? save.activeGuestId}`, 8, 96);
     }
 
-    ctx.fillStyle = '#fde047';
-    ctx.fillText('SPELLS LEARNED:', 8, 98);
+    ctx.fillStyle = inkCrimson;
+    setCrispPixelFont(ctx, 6.4, true);
+    ctx.fillText('SPELLS LEARNED:', 8, 106);
     const spellEntries = Object.entries(save.learnedSpells);
     const spellText = spellEntries
       .map(([sid, tier]) => {
@@ -725,44 +792,52 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
         return `${nm}:${tLbl}`;
       })
       .join(' ');
-    ctx.fillStyle = '#e2e8f0';
-    setCrispPixelFont(ctx, 6, false);
-    drawWrappedPixelText(ctx, spellText, 8, 107, 144, 8);
+    ctx.fillStyle = inkDark;
+    setCrispPixelFont(ctx, 6.2, false);
+    drawWrappedPixelText(ctx, spellText, 8, 114, 144, 8);
   } else if (state.pauseTab === 'items') {
     const cat = ITEM_CATEGORIES_ORDER[state.pauseItemCatIdx % ITEM_CATEGORIES_ORDER.length];
-    ctx.fillStyle = '#fde047';
+    ctx.fillStyle = inkCrimson;
     setCrispPixelFont(ctx, 7, true);
-    ctx.fillText(`CATEGORY: < ${cat.toUpperCase()} >`, 8, 28);
+    ctx.fillText(`CATEGORY: < ${cat.toUpperCase()} >`, 8, 29);
 
     const ownedItems = Object.entries(save.inventory)
       .filter(([id, qty]) => qty > 0 && cart.items[id] && (cat === 'All' || cart.items[id].category === cat))
       .map(([id, qty]) => ({ item: cart.items[id], qty }));
 
     if (ownedItems.length === 0) {
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = inkMuted;
+      setCrispPixelFont(ctx, 6.5, false);
       ctx.fillText('No items in this category.', 10, 52);
     } else {
       const start = Math.max(0, Math.min(ownedItems.length - 5, state.pauseCursor - 2));
       ownedItems.slice(start, start + 5).forEach((entry, i) => {
         const idx = start + i;
         const sel = idx === state.pauseCursor;
-        ctx.fillStyle = sel ? '#fde047' : '#f8fafc';
-        setCrispPixelFont(ctx, 6.5, false);
-        ctx.fillText(`${sel ? '>' : ' '}${entry.item.name.slice(0, 19)} x${entry.qty}`, 8, 41 + i * 13);
+        const rowY = 41 + i * 13;
+        if (sel) {
+          ctx.fillStyle = 'rgba(139, 30, 36, 0.14)';
+          ctx.fillRect(7, rowY - 8, 146, 11);
+        }
+        ctx.fillStyle = sel ? inkCrimson : inkDark;
+        setCrispPixelFont(ctx, 6.5, sel);
+        ctx.fillText(`${sel ? '▸' : ' '} ${entry.item.name.slice(0, 19)} x${entry.qty}`, 9, rowY);
       });
       const current = ownedItems[state.pauseCursor];
       if (current) {
-        ctx.fillStyle = '#93c5fd';
-        setCrispPixelFont(ctx, 6, false);
-        drawWrappedPixelText(ctx, current.item.description, 8, 112, 144, 8);
+        ctx.fillStyle = 'rgba(139, 94, 43, 0.16)';
+        ctx.fillRect(7, 103, 146, 21);
+        ctx.fillStyle = inkRoyal;
+        setCrispPixelFont(ctx, 6.2, true);
+        drawWrappedPixelText(ctx, current.item.description, 10, 111, 140, 8);
       }
     }
   } else if (state.pauseTab === 'folios') {
     const folioModes = ['FOLIO MAGI (CARDS)', 'FOLIO TRIPLICUS', 'FOLIO BRUTI'];
     const modeIdx = state.pauseFolioSubIdx % 3;
-    ctx.fillStyle = '#fde047';
-    setCrispPixelFont(ctx, 6.5, true);
-    ctx.fillText(`< ${folioModes[modeIdx]} >`, 8, 28);
+    ctx.fillStyle = inkCrimson;
+    setCrispPixelFont(ctx, 6.6, true);
+    ctx.fillText(`< ${folioModes[modeIdx]} >`, 8, 29);
 
     if (modeIdx === 0) {
       const sortedCards = [...cart.wizardCards].sort((a, b) => {
@@ -776,31 +851,36 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
         const idx = start + i;
         const sel = idx === state.pauseCursor;
         const count = save.folioMagiCounts[card.id] ?? 0;
+        const rowY = 41 + i * 13;
+        if (sel) {
+          ctx.fillStyle = 'rgba(139, 30, 36, 0.14)';
+          ctx.fillRect(7, rowY - 8, 146, 11);
+        }
         ctx.fillStyle =
           count === 0
-            ? '#64748b'
+            ? '#8c7457'
             : card.rarity === 'rare'
-              ? '#fde047'
+              ? '#9a3412'
               : card.rarity === 'uncommon'
-                ? '#93c5fd'
-                : '#f8fafc';
-        setCrispPixelFont(ctx, 6.5, false);
+                ? inkRoyal
+                : inkDark;
+        setCrispPixelFont(ctx, 6.4, sel || count > 0);
         const tag = card.rarity === 'rare' ? '[GOLD]' : card.rarity === 'uncommon' ? '[SLV]' : '[BRZ]';
         ctx.fillText(
-          `${sel ? '>' : ' '}#${card.number} ${count > 0 ? card.name.slice(0, 13) : '???'} ${tag}x${count}`,
-          7,
-          41 + i * 13
+          `${sel ? '▸' : ' '}#${card.number} ${count > 0 ? card.name.slice(0, 13) : '???'} ${tag}x${count}`,
+          8,
+          rowY
         );
       });
       const selCard = sortedCards[state.pauseCursor];
       if (selCard && (save.folioMagiCounts[selCard.id] ?? 0) > 0) {
-        ctx.fillStyle = '#cbd5e1';
-        setCrispPixelFont(ctx, 6, false);
+        ctx.fillStyle = inkMuted;
+        setCrispPixelFont(ctx, 6.1, false);
         drawWrappedPixelText(
           ctx,
           `${selCard.passiveDesc} — ${selCard.lore}`,
           8,
-          110,
+          109,
           144,
           8
         );
@@ -811,12 +891,17 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
         const idx = start + i;
         const sel = idx === state.pauseCursor;
         const ready = canCastCardCombo(cb, save.folioMagiCounts);
-        ctx.fillStyle = ready ? '#4ade80' : '#94a3b8';
-        setCrispPixelFont(ctx, 6.5, false);
+        const rowY = 41 + i * 13;
+        if (sel) {
+          ctx.fillStyle = 'rgba(139, 30, 36, 0.14)';
+          ctx.fillRect(7, rowY - 8, 146, 11);
+        }
+        ctx.fillStyle = ready ? inkEmerald : inkMuted;
+        setCrispPixelFont(ctx, 6.4, sel || ready);
         ctx.fillText(
-          `${sel ? '>' : ' '}${cb.name.slice(0, 18)} ${ready ? '[READY]' : ''}`,
-          7,
-          41 + i * 13
+          `${sel ? '▸' : ' '}${cb.name.slice(0, 18)} ${ready ? '[READY]' : ''}`,
+          8,
+          rowY
         );
       });
       const selCb = cart.cardCombos[state.pauseCursor];
@@ -824,10 +909,11 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
         const reqNames = selCb.cardIds
           .map((cid) => cart.wizardCards.find((c) => c.id === cid)?.name.split(' ').pop() ?? cid)
           .join('+');
-        ctx.fillStyle = '#fde047';
-        setCrispPixelFont(ctx, 6, false);
+        ctx.fillStyle = inkCrimson;
+        setCrispPixelFont(ctx, 6.1, true);
         ctx.fillText(`Cards: ${reqNames.slice(0, 25)}`, 8, 108);
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = inkDark;
+        setCrispPixelFont(ctx, 6.1, false);
         drawWrappedPixelText(ctx, selCb.description, 8, 117, 144, 8);
       }
     } else {
@@ -837,66 +923,73 @@ function renderPauseOverlay(ctx: CanvasRenderingContext2D, state: EngineViewStat
         const idx = start + i;
         const sel = idx === state.pauseCursor;
         const scanned = save.folioBrutiScanned.includes(en.id);
-        ctx.fillStyle = scanned ? (en.isBoss ? '#fca5a5' : '#f8fafc') : '#64748b';
-        setCrispPixelFont(ctx, 6.5, false);
+        const rowY = 41 + i * 13;
+        if (sel) {
+          ctx.fillStyle = 'rgba(139, 30, 36, 0.14)';
+          ctx.fillRect(7, rowY - 8, 146, 11);
+        }
+        ctx.fillStyle = scanned ? (en.isBoss ? inkCrimson : inkDark) : '#8c7457';
+        setCrispPixelFont(ctx, 6.4, sel || scanned);
         ctx.fillText(
-          `${sel ? '>' : ' '}${scanned ? `${en.name.slice(0, 17)} ${en.maxHp}HP` : '??? (Cast Informous)'}`,
-          7,
-          41 + i * 13
+          `${sel ? '▸' : ' '}${scanned ? `${en.name.slice(0, 17)} ${en.maxHp}HP` : '??? (Cast Informous)'}`,
+          8,
+          rowY
         );
       });
       const selEn = enemies[state.pauseCursor];
       if (selEn && save.folioBrutiScanned.includes(selEn.id)) {
-        ctx.fillStyle = '#4ade80';
-        setCrispPixelFont(ctx, 6, false);
+        ctx.fillStyle = inkEmerald;
+        setCrispPixelFont(ctx, 6.1, true);
         ctx.fillText(`Weak: ${selEn.weaknesses.join(', ')}`, 8, 109);
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = inkDark;
+        setCrispPixelFont(ctx, 6.1, false);
         drawWrappedPixelText(ctx, selEn.lore, 8, 118, 144, 8);
       }
     }
   } else if (state.pauseTab === 'save') {
-    ctx.fillStyle = '#fde047';
+    ctx.fillStyle = inkCrimson;
     setCrispPixelFont(ctx, 7, true);
-    ctx.fillText('WRITE VIRTUAL SRAM SLOT:', 8, 30);
+    ctx.fillText('SEAL PROGRESS TO SRAM:', 8, 30);
 
     for (let i = 0; i < 3; i++) {
       const sel = state.pauseCursor === i;
       const existing = state.sram.slots[i];
       const y = 38 + i * 22;
-      ctx.fillStyle = sel ? '#1e293b' : '#111827';
+      ctx.fillStyle = sel ? '#e3c78f' : '#efe0bc';
       ctx.fillRect(8, y, 144, 19);
-      ctx.strokeStyle = sel ? '#4ade80' : '#334155';
+      ctx.strokeStyle = sel ? inkCrimson : '#9a7b4f';
       ctx.strokeRect(8.5, y + 0.5, 143, 18);
-      ctx.fillStyle = sel ? '#4ade80' : '#f8fafc';
-      setCrispPixelFont(ctx, 6.5, false);
+      ctx.fillStyle = sel ? inkCrimson : inkDark;
+      setCrispPixelFont(ctx, 6.5, sel);
       ctx.fillText(
         existing
-          ? `${sel ? '>' : ' '}SLOT ${i + 1}: ${existing.playerName} Ch.${existing.chapterNumber}`
-          : `${sel ? '>' : ' '}SLOT ${i + 1}: EMPTY`,
+          ? `${sel ? '▸' : ' '} SLOT ${i + 1}: ${existing.playerName} Ch.${existing.chapterNumber}`
+          : `${sel ? '▸' : ' '} SLOT ${i + 1}: EMPTY`,
         12,
         y + 12
       );
     }
   } else {
-    ctx.fillStyle = '#fde047';
+    ctx.fillStyle = inkCrimson;
     setCrispPixelFont(ctx, 7, true);
     ctx.fillText('RETURN TO CARTRIDGE TITLE?', 14, 52);
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = inkDark;
     setCrispPixelFont(ctx, 6.5, false);
     ctx.fillText('Press A to return to Title Menu', 14, 68);
+    ctx.fillStyle = inkMuted;
     ctx.fillText('(Remember to SAVE first!)', 14, 80);
   }
 
   if (state.pauseStatusMsg) {
-    ctx.fillStyle = '#064e3b';
-    ctx.fillRect(6, 126, 148, 12);
-    ctx.fillStyle = '#6ee7b7';
-    setCrispPixelFont(ctx, 6, false);
+    ctx.fillStyle = '#14532d';
+    ctx.fillRect(7, 126, 146, 11);
+    ctx.fillStyle = '#fef3c7';
+    setCrispPixelFont(ctx, 6.2, true);
     ctx.fillText(state.pauseStatusMsg.slice(0, 26), 10, 134);
   } else {
-    ctx.fillStyle = '#94a3b8';
-    setCrispPixelFont(ctx, 5.8, false);
-    ctx.fillText('SEL:NEXT TAB  B/START:RESUME', 24, 136);
+    ctx.fillStyle = inkMuted;
+    setCrispPixelFont(ctx, 6, true);
+    ctx.fillText('SEL:NEXT TAB   B/START:RESUME', 16, 136);
   }
 }
 

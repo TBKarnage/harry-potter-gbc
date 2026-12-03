@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { gbcAudio } from '../audio/gbcAudio';
 import { SHELL_THEMES, type LcdMode, type ShellThemeId } from '../config/appDefaults';
 import {
   DEFAULT_CONTROL_LAYOUT,
@@ -73,10 +74,26 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
   const [pressedVisual, setPressedVisual] = useState<Set<GbcButton>>(new Set());
   const [customizing, setCustomizing] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [volume, setVolume] = useState(() => Math.round(gbcAudio.getVolume() * 100));
+  const [showVolToast, setShowVolToast] = useState(false);
+  const volToastTimerRef = useRef<number | null>(null);
   const [selectedWidget, setSelectedWidget] = useState<ControlWidgetId>('dpad');
   const [rebindingBtn, setRebindingBtn] = useState<GbcButton | null>(null);
 
   const activeFullscreen = isFullscreen && Boolean(loadedBookId);
+
+  const updateVolume = (nextPct: number) => {
+    const clamped = Math.max(0, Math.min(100, Math.round(nextPct)));
+    setVolume(clamped);
+    gbcAudio.setVolume(clamped / 100);
+    setShowVolToast(true);
+    if (volToastTimerRef.current !== null) {
+      window.clearTimeout(volToastTimerRef.current);
+    }
+    volToastTimerRef.current = window.setTimeout(() => {
+      setShowVolToast(false);
+    }, 1100);
+  };
 
   useEffect(() => {
     if (!activeFullscreen) return;
@@ -431,29 +448,85 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
         )}
       </div>
 
-      {/* Physical Game Boy Color Shell */}
-      <div
-        id="gbc-console-shell"
-        className={`gbc-shell ${activeTheme.translucent ? 'is-translucent' : ''} ${customizing ? 'is-customizing' : ''}`}
-        style={
-          {
-            '--shell-bg': activeTheme.shellBg,
-            '--shell-border': activeTheme.shellBorder,
-            '--shell-shadow': activeTheme.shellShadow,
-            '--btn-accent-a': activeTheme.buttonAccentA,
-            '--btn-accent-b': activeTheme.buttonAccentB,
-          } as React.CSSProperties
-        }
-      >
-        {/* Subtle PCB traces visible under Atomic Purple translucent shell */}
-        {activeTheme.translucent && <div className="gbc-pcb-traces" aria-hidden="true" />}
-
-        {/* Upper Screen Lens Bezel */}
-        <div className="gbc-lens-bezel">
-          <div className="gbc-power-indicator">
-            <span className={`power-led ${loadedBookId ? 'is-on' : ''}`} />
-            <span className="power-label">POWER</span>
+      {/* Physical Game Boy Color Shell + Side Hardware Controls */}
+      <div className="gbc-shell-frame">
+        {/* Authentic Left-Edge Knurled Volume Wheel (non-fullscreen) */}
+        {!activeFullscreen && (
+          <div
+            className="gbc-side-volume-wheel"
+            title={`Volume: ${volume}% (Drag or scroll wheel)`}
+            onWheel={(e) => {
+              e.preventDefault();
+              updateVolume(volume + (e.deltaY < 0 ? 8 : -8));
+            }}
+          >
+            <input
+              id="gbc-volume-wheel"
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={volume}
+              aria-label="Game Boy Color Volume Wheel"
+              className="gbc-volume-input"
+              onChange={(e) => updateVolume(Number(e.target.value))}
+            />
+            <div
+              className="gbc-volume-knurl"
+              style={{ backgroundPositionY: `${Math.round(volume * 0.6)}px` }}
+              aria-hidden="true"
+            />
+            <span className="gbc-side-hw-tag">VOL</span>
+            {showVolToast && <span className="gbc-vol-toast">{volume}%</span>}
           </div>
+        )}
+
+        {/* Authentic Right-Edge Physical Power Slide Switch (non-fullscreen) */}
+        {!activeFullscreen && (
+          <button
+            id="gbc-side-power-switch"
+            type="button"
+            className={`gbc-side-power-switch ${loadedBookId ? 'is-on' : ''}`}
+            title={loadedBookId ? 'Power Switch (ON) — Click to Power Off / Eject' : 'Power Switch (OFF)'}
+            aria-label={loadedBookId ? 'Power Off Console' : 'Console Power Switch'}
+            onClick={() => {
+              if (loadedBookId) {
+                setCustomizing(false);
+                setIsFullscreen(false);
+                onEject();
+              }
+            }}
+          >
+            <span className="power-switch-nub" />
+            <span className="gbc-side-hw-tag">PWR</span>
+          </button>
+        )}
+
+        <div
+          id="gbc-console-shell"
+          className={`gbc-shell ${activeTheme.translucent ? 'is-translucent' : ''} ${customizing ? 'is-customizing' : ''}`}
+          style={
+            {
+              '--shell-bg': activeTheme.shellBg,
+              '--shell-border': activeTheme.shellBorder,
+              '--shell-shadow': activeTheme.shellShadow,
+              '--btn-accent-a': activeTheme.buttonAccentA,
+              '--btn-accent-b': activeTheme.buttonAccentB,
+            } as React.CSSProperties
+          }
+        >
+          {/* Subtle PCB traces visible under Atomic Purple translucent shell */}
+          {activeTheme.translucent && <div className="gbc-pcb-traces" aria-hidden="true" />}
+
+          {/* Upper Screen Lens Bezel */}
+          <div className="gbc-lens-bezel">
+            <div className="gbc-power-indicator">
+              <div className="power-led-row">
+                <span className={`power-led ${loadedBookId ? 'is-on' : ''}`} />
+                <span className="power-waves" aria-hidden="true">)))</span>
+              </div>
+              <span className="power-label">POWER</span>
+            </div>
 
           <div className="gbc-screen-well">
             {loadedBookId ? (
@@ -710,6 +783,7 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
               <span key={i} className="speaker-hole" />
             ))}
           </div>
+        </div>
         </div>
       </div>
     </div>
