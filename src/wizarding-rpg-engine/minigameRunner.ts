@@ -560,7 +560,7 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
   ctx.strokeRect(0.5, 0.5, 159, 21);
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = 'bold 7px monospace';
+  setCrispPixelFont(ctx, 7, true);
   ctx.fillText(`PTS:${rt.score}/${rt.targetScore}`, 4, 9);
   ctx.fillStyle = spec.accentColor;
   ctx.fillText(rt.difficulty.toUpperCase(), 4, 18);
@@ -574,11 +574,11 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
     ctx.strokeRect(8.5, 28.5, 143, 107);
 
     ctx.fillStyle = spec.accentColor;
-    ctx.font = 'bold 8px monospace';
+    setCrispPixelFont(ctx, 8, true);
     ctx.fillText(spec.name.slice(0, 22), 14, 42);
 
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '7px monospace';
+    setCrispPixelFont(ctx, 7, false);
     drawWrappedPixelText(ctx, spec.instructions, 14, 55, 132, 10);
 
     ctx.fillStyle = '#fde047';
@@ -686,7 +686,7 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
       ctx.strokeStyle = spec.accentColor;
       ctx.strokeRect(lx - 8.5, 108.5, 17, 15);
       ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 8px monospace';
+      setCrispPixelFont(ctx, 8, true);
       ctx.fillText(labels[i], lx - 3, 119);
     }
     for (const e of rt.entities) {
@@ -696,7 +696,7 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
       ctx.fillStyle = spec.accentColor;
       ctx.fillRect(nx - 7, ny - 6, 14, 12);
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 8px monospace';
+      setCrispPixelFont(ctx, 8, true);
       const lbl = e.btn === 'LEFT' ? '<' : e.btn === 'UP' ? '^' : e.btn === 'RIGHT' ? '>' : 'A';
       ctx.fillText(lbl, nx - 3, ny + 3);
     }
@@ -743,7 +743,7 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(36, 25, 88, 12);
     ctx.fillStyle = '#fde047';
-    ctx.font = 'bold 7px monospace';
+    setCrispPixelFont(ctx, 7, true);
     ctx.fillText(rt.flashText, 40, 34);
   }
 
@@ -755,16 +755,16 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
     ctx.strokeRect(12.5, 32.5, 135, 97);
 
     ctx.fillStyle = won ? '#4ade80' : '#f87171';
-    ctx.font = 'bold 9px monospace';
+    setCrispPixelFont(ctx, 9, true);
     ctx.fillText(won ? 'CHALLENGE CLEARED!' : 'TRY AGAIN!', 24, 50);
 
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '8px monospace';
+    setCrispPixelFont(ctx, 8, false);
     ctx.fillText(`FINAL SCORE: ${rt.score}`, 26, 68);
     ctx.fillText(`TARGET:      ${rt.targetScore}`, 26, 80);
 
     ctx.fillStyle = '#fde047';
-    ctx.font = '7px monospace';
+    setCrispPixelFont(ctx, 7, false);
     ctx.fillText(won ? 'A: CLAIM REWARD & CONTINUE' : 'A: RETRY CHALLENGE', 20, 102);
     if (!won && rt.isStoryMode && rt.attempts >= 2) {
       ctx.fillStyle = '#93c5fd';
@@ -774,6 +774,18 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
       ctx.fillText('B: RETURN', 20, 116);
     }
   }
+}
+
+export const CRISP_MONO_STACK =
+  '"Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+
+export function setCrispPixelFont(
+  ctx: CanvasRenderingContext2D,
+  sizePx: number,
+  bold = false
+): void {
+  ctx.font = `${bold ? '700' : '600'} ${sizePx}px ${CRISP_MONO_STACK}`;
+  ctx.textBaseline = 'alphabetic';
 }
 
 export function drawWrappedPixelText(

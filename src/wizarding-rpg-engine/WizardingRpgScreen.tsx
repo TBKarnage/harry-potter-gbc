@@ -1521,8 +1521,8 @@ export const WizardingRpgScreen = React.forwardRef<WizardingRpgHandle, Wizarding
         <canvas
           id="gbc-pixel-canvas"
           ref={canvasRef}
-          width={160}
-          height={144}
+          width={640}
+          height={576}
           className="gbc-pixel-canvas"
         />
       </div>
