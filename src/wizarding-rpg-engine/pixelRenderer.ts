@@ -10,7 +10,12 @@ import {
   getFolioCompletionSummary,
   xpForNextLevel,
 } from './engineLogic';
-import { drawSceneImageCover } from './sceneAssets';
+import {
+  drawSceneImageCover,
+  drawSpriteAsset,
+  resolveNpcSpriteKey,
+  type SpriteAssetKey,
+} from './sceneAssets';
 import type {
   BookSramData,
   CartridgeData,
@@ -509,7 +514,7 @@ function renderOverworldScreen(ctx: CanvasRenderingContext2D, state: EngineViewS
     }
   }
 
-  // NPCs
+  // NPCs (Custom Pixel-Art Sprites)
   for (const npc of map.npcs) {
     if (npc.requiredFlag && !save.flags[npc.requiredFlag]) continue;
     if (npc.hideIfFlag && save.flags[npc.hideIfFlag]) continue;
@@ -517,17 +522,27 @@ function renderOverworldScreen(ctx: CanvasRenderingContext2D, state: EngineViewS
     const ny = (npc.y - camTileY) * 16;
     if (nx < -16 || nx >= 160 || ny < -16 || ny >= 144) continue;
 
-    drawCharacterSprite(ctx, nx, ny, npc.robeColor, npc.hairColor, false);
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(nx + 3, ny + 13, 10, 2);
+
+    const npcSpriteKey = resolveNpcSpriteKey(npc.id, npc.name);
+    const drewNpc = drawSpriteAsset(ctx, npcSpriteKey, nx - 2, ny - 4, 20, 20, false);
+    if (!drewNpc) {
+      drawCharacterSprite(ctx, nx, ny, npc.robeColor, npc.hairColor, false);
+    }
 
     // Exclamation mark if quest/boss/minigame still active!
     const doneFlag = npc.setsFlag || npc.minigameWinFlag || npc.bossDefeatFlag;
     if (doneFlag && !save.flags[doneFlag]) {
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(nx + 6, ny - 9, 4, 6);
       ctx.fillStyle = '#fde047';
-      ctx.fillRect(nx + 7, ny - 5, 2, 4);
+      ctx.fillRect(nx + 7, ny - 8, 2, 4);
     } else if (npc.healsParty) {
       ctx.fillStyle = '#4ade80';
-      ctx.fillRect(nx + 6, ny - 4, 4, 2);
-      ctx.fillRect(nx + 7, ny - 5, 2, 4);
+      ctx.fillRect(nx + 6, ny - 6, 4, 2);
+      ctx.fillRect(nx + 7, ny - 7, 2, 4);
     }
   }
 
@@ -546,10 +561,23 @@ function renderOverworldScreen(ctx: CanvasRenderingContext2D, state: EngineViewS
     ctx.fillRect(cx + 6, cy + 4 + pulse, 4, 3);
   }
 
-  // Player Sprite (Harry)
+  // Player Sprite (Harry — Custom Pixel-Art Sprite)
   const px = (save.x - camTileX) * 16;
   const py = (save.y - camTileY) * 16;
-  drawCharacterSprite(ctx, px, py, '#991b1b', '#111827', true);
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.fillRect(px + 3, py + 13, 10, 2);
+  const drewHarry = drawSpriteAsset(
+    ctx,
+    'harry',
+    px - 2,
+    py - 4,
+    20,
+    20,
+    save.facing === 'left'
+  );
+  if (!drewHarry) {
+    drawCharacterSprite(ctx, px, py, '#991b1b', '#111827', true);
+  }
 
   // Subtle adjacent portal label when standing near `?`
   const nearPortal = map.portals.find(
@@ -893,67 +921,121 @@ function renderCombatScreen(ctx: CanvasRenderingContext2D, state: EngineViewStat
   ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, 160, 74);
 
-  // Party Sprites on left
+  // Party Sprites on the left stone floor (prominent foreground placement!)
+  const partyCount = save.activePartyIds.length;
   save.activePartyIds.forEach((pid, idx) => {
     const spec = cart.partyMembers[pid];
     const mem = save.partyState[pid];
     const activeTurn = combat.phase === 'command' && combat.activeActorIdx === idx;
-    const bx = 10 + (activeTurn ? 5 : 0);
-    const by = 22 + idx * 18;
+    const bob = Math.floor(state.tick * 3 + idx) % 2;
+    const size = partyCount === 1 ? 34 : partyCount === 2 ? 28 : 24;
+    const baseBx = partyCount === 1 ? 14 : 8 + idx * 14;
+    const baseBy = partyCount === 1 ? 34 : partyCount === 2 ? 32 + idx * 12 : 28 + idx * 11;
+    const bx = baseBx + (activeTurn ? 4 : 0);
+    const by = baseBy + (activeTurn ? -bob : 0);
+
+    // Ground shadow + active turn golden highlight under feet
+    ctx.fillStyle = activeTurn ? 'rgba(253, 224, 71, 0.35)' : 'rgba(0, 0, 0, 0.48)';
+    ctx.beginPath();
+    ctx.ellipse(bx + size * 0.5, by + size - 2, size * 0.38, 3.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
     if (mem.hp > 0) {
-      drawCharacterSprite(ctx, bx, by, spec.robeColor, spec.hairColor, pid === 'harry');
+      const heroKey: SpriteAssetKey =
+        pid === 'ron' ? 'ron' : pid === 'hermione' ? 'hermione' : 'harry';
+      const drewHero = drawSpriteAsset(ctx, heroKey, bx, by, size, size, false);
+      if (!drewHero) {
+        drawCharacterSprite(ctx, bx + 4, by + 6, spec.robeColor, spec.hairColor, pid === 'harry');
+      }
+      if (activeTurn) {
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(bx + size * 0.5 - 2, by - 4, 4, 2);
+      }
     } else {
       ctx.fillStyle = '#64748b';
-      ctx.fillRect(bx + 2, by + 10, 12, 4);
+      ctx.fillRect(bx + 4, by + size - 8, size - 8, 5);
     }
   });
 
   if (save.activeGuestId) {
     const gSpec = cart.partyMembers[save.activeGuestId];
     if (gSpec) {
-      drawCharacterSprite(ctx, 28, 8, gSpec.robeColor, gSpec.hairColor, false);
+      const gKey: SpriteAssetKey =
+        save.activeGuestId === 'fawkes'
+          ? 'fawkes'
+          : save.activeGuestId === 'lockhart'
+            ? 'lockhart'
+            : 'hagrid';
+      const drewGuest = drawSpriteAsset(ctx, gKey, 36, 12, 24, 24, false);
+      if (!drewGuest) {
+        drawCharacterSprite(ctx, 36, 14, gSpec.robeColor, gSpec.hairColor, false);
+      }
     }
   }
 
-  // Enemy Sprites & HP Bars on right
+  // Enemy Sprites & HP Bars on the right stone floor
+  const enemyCount = combat.enemies.length;
   combat.enemies.forEach((en, idx) => {
-    const ex = combat.enemies.length === 1 ? 106 : 86 + idx * 36;
-    const ey = combat.enemies.length === 1 ? 22 : 24 + (idx % 2) * 14;
     if (en.hp <= 0) return;
+    const isBoss = Boolean(en.spec.isBoss);
+    const sz = isBoss ? 42 : enemyCount === 1 ? 36 : 30;
+    const ex = enemyCount === 1 ? (isBoss ? 104 : 108) : 82 + idx * 40;
+    const ey = enemyCount === 1 ? (isBoss ? 22 : 28) : 28 + (idx % 2) * 8;
+    const bob = Math.floor(state.tick * 3 + idx) % 2;
 
-    drawEnemyPixelSprite(ctx, ex, ey, en.spec, state.tick);
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+    ctx.beginPath();
+    ctx.ellipse(ex + sz * 0.5, ey + sz - 2, sz * 0.42, 3.5, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-    // Target arrow
+    const spriteKey = en.spec.spriteType as SpriteAssetKey;
+    const drewEnemy = drawSpriteAsset(ctx, spriteKey, ex, ey - bob, sz, sz, false);
+    if (!drewEnemy) {
+      drawEnemyPixelSprite(ctx, ex + 2, ey + 2, en.spec, state.tick);
+    }
+
+    // Target cursor arrow above selected enemy
     if (idx === combat.targetCursor && (combat.phase === 'command' || combat.phase === 'submenu')) {
       setCrispPixelFont(ctx, 7, true);
       ctx.fillStyle = '#fde047';
-      ctx.fillText('v', ex + 10, ey - 3);
+      ctx.fillText('▼', ex + sz * 0.5 - 3, ey - 10);
     }
 
-    // HP bar
-    const barW = 30;
+    // HP bar cleanly below enemy feet
+    const barW = Math.min(34, sz);
+    const barX = Math.round(ex + (sz - barW) / 2);
+    const barY = Math.min(66, ey + sz - 1);
     const pct = Math.max(0, en.hp / en.maxHp);
     ctx.fillStyle = '#090d16';
-    ctx.fillRect(ex - 1, ey + 28, barW + 2, 5);
+    ctx.fillRect(barX - 1, barY, barW + 2, 5);
     ctx.fillStyle = pct > 0.45 ? '#4ade80' : pct > 0.2 ? '#facc15' : '#ef4444';
-    ctx.fillRect(ex, ey + 29, Math.round(barW * pct), 3);
+    ctx.fillRect(barX, barY + 1, Math.round(barW * pct), 3);
 
-    // High-contrast name pill
-    const nameX = Math.max(58, ex - 6);
-    ctx.fillStyle = 'rgba(9, 13, 22, 0.78)';
-    ctx.fillRect(nameX - 2, ey - 14, 46, 8);
+    // High-contrast full-word nameplate pill (auto-sized to text, never clips!)
+    const displayName =
+      en.spec.name.length > 14 && enemyCount > 1
+        ? en.spec.name.split(' ').slice(-2).join(' ')
+        : en.spec.name;
+    setCrispPixelFont(ctx, 5.8, true);
+    const tw = Math.ceil(ctx.measureText(displayName).width) + 6;
+    const pillX = Math.max(50, Math.min(158 - tw, Math.round(ex + sz * 0.5 - tw / 2)));
+    const pillY = Math.max(2, ey - 10);
+    ctx.fillStyle = 'rgba(9, 13, 22, 0.88)';
+    ctx.fillRect(pillX, pillY, tw, 9);
     ctx.fillStyle = '#f8fafc';
-    setCrispPixelFont(ctx, 6, true);
-    ctx.fillText(`${en.spec.name.slice(0, 11)}`, nameX, ey - 8);
+    ctx.fillText(displayName, pillX + 3, pillY + 7);
+
     if (save.folioBrutiScanned.includes(en.spec.id)) {
       ctx.fillStyle = '#93c5fd';
-      ctx.fillText(`${en.hp}/${en.maxHp}`, ex, ey + 40);
+      setCrispPixelFont(ctx, 5.8, true);
+      ctx.fillText(`${en.hp}/${en.maxHp}`, barX, barY - 2);
     }
   });
 
-  // Party HP / MP Mini Strip (y: 72..88)
+  // Party HP / MP Mini Strip & Lower Combat Backdrop (y: 73..144)
   ctx.fillStyle = '#090d16';
-  ctx.fillRect(0, 73, 160, 15);
+  ctx.fillRect(0, 73, 160, 71);
   save.activePartyIds.forEach((pid, idx) => {
     const mem = save.partyState[pid];
     const stats = computeMemberStats(cart, mem, save.folioMagiCounts);

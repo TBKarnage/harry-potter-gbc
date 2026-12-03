@@ -776,15 +776,16 @@ export function renderMinigameCanvas(ctx: CanvasRenderingContext2D, rt: Minigame
   }
 }
 
-export const CRISP_MONO_STACK =
-  '"Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+export const CRISP_UI_FONT_STACK =
+  'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 export function setCrispPixelFont(
   ctx: CanvasRenderingContext2D,
   sizePx: number,
   bold = false
 ): void {
-  ctx.font = `${bold ? '700' : '600'} ${sizePx}px ${CRISP_MONO_STACK}`;
+  const adjusted = Math.max(6.4, sizePx);
+  ctx.font = `${bold ? '700' : '600'} ${adjusted}px ${CRISP_UI_FONT_STACK}`;
   ctx.textBaseline = 'alphabetic';
 }
 

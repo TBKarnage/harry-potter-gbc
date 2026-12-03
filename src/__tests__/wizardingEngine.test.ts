@@ -114,6 +114,15 @@ describe('wizarding-rpg-engine & Book 1 / Book 2 Cartridges', () => {
     const swordStrike = calculateSwordStrikeDamage(harryStats, basilisk);
     expect(swordStrike.isWeakness).toBe(true);
     expect(swordStrike.damage).toBeGreaterThan(120);
+
+    // Starter Flipendo Uno should NOT one-shot early enemies (Giant Dungeon Rat has 24 HP)
+    const b1 = CARTRIDGES.book_01;
+    const b1Save = createNewSaveSlot(b1, 0, 'HARRY');
+    const lv1Harry = computeMemberStats(b1, b1Save.partyState.harry, b1Save.folioMagiCounts);
+    const rat = b1.enemies.giant_rat;
+    const starterHit = calculateSpellDamage(lv1Harry, b1.spells.flipendo, 1, rat);
+    expect(starterHit.damage).toBeGreaterThanOrEqual(10);
+    expect(starterHit.damage).toBeLessThan(rat.maxHp);
   });
 
   it('respawns defeated party at chapter safe hub with full HP/MP while keeping used items spent', () => {

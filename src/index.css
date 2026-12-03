@@ -404,8 +404,8 @@ button {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
@@ -1530,5 +1530,132 @@ button {
   }
   .gbc-screen-well {
     max-height: 204px;
+  }
+}
+
+/* =========================================================================
+   FULL SCREEN IMMERSIVE MODE (FILLS VIEWPORT)
+   ========================================================================= */
+.handheld-stage.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: 100dvh;
+  background: radial-gradient(circle at 50% 45%, hsl(25, 28%, 14%), hsl(24, 36%, 7%));
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px))
+    max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.handheld-stage.is-fullscreen .gbc-top-slot-bay {
+  display: none;
+}
+
+.handheld-stage.is-fullscreen .bezel-utility-bar {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.handheld-stage.is-fullscreen .gbc-shell {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+}
+
+.handheld-stage.is-fullscreen .gbc-lens-bezel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 8px 26px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: min(96vw, calc((100dvh - 190px) * 1.15));
+}
+
+.handheld-stage.is-fullscreen .gbc-screen-well {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 160 / 144;
+}
+
+.handheld-stage.is-fullscreen .gbc-controls-deck {
+  flex: 0 0 155px;
+  min-height: 145px;
+  max-width: 520px;
+}
+
+@media (min-width: 780px) {
+  .handheld-stage.is-fullscreen .gbc-shell {
+    position: relative;
+    padding: 12px 140px;
+  }
+
+  .handheld-stage.is-fullscreen .gbc-lens-bezel {
+    max-width: min(calc(100vw - 300px), calc((100dvh - 80px) * 1.16));
+    height: 100%;
+  }
+
+  .handheld-stage.is-fullscreen .gbc-controls-deck {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  .handheld-stage.is-fullscreen .control-widget {
+    pointer-events: auto;
+  }
+
+  .handheld-stage.is-fullscreen #widget-dpad {
+    left: 68px !important;
+    top: 48% !important;
+    transform: translate(-50%, -50%) scale(1.05) !important;
+  }
+
+  .handheld-stage.is-fullscreen #widget-select {
+    left: 68px !important;
+    top: 76% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .handheld-stage.is-fullscreen #widget-a {
+    left: calc(100% - 46px) !important;
+    top: 42% !important;
+    transform: translate(-50%, -50%) scale(1.05) !important;
+  }
+
+  .handheld-stage.is-fullscreen #widget-b {
+    left: calc(100% - 96px) !important;
+    top: 56% !important;
+    transform: translate(-50%, -50%) scale(1.05) !important;
+  }
+
+  .handheld-stage.is-fullscreen #widget-start {
+    left: calc(100% - 68px) !important;
+    top: 76% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .handheld-stage.is-fullscreen .gbc-speaker-grille {
+    display: none;
   }
 }

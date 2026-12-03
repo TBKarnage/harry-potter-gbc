@@ -9,7 +9,7 @@ import {
 import { SHELF_CARTRIDGES } from '../wizarding-rpg-engine/cartridgeRegistry';
 import { WizardingRpgScreen, type WizardingRpgHandle } from '../wizarding-rpg-engine/WizardingRpgScreen';
 import type { BookId, GbcButton } from '../wizarding-rpg-engine/types';
-import { BoltIcon, EjectIcon, LayoutMoveIcon } from './Icons';
+import { BoltIcon, EjectIcon, FullscreenIcon, LayoutMoveIcon } from './Icons';
 
 interface HandheldConsoleProps {
   loadedBookId: BookId | null;
@@ -72,8 +72,22 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
 
   const [pressedVisual, setPressedVisual] = useState<Set<GbcButton>>(new Set());
   const [customizing, setCustomizing] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [selectedWidget, setSelectedWidget] = useState<ControlWidgetId>('dpad');
   const [rebindingBtn, setRebindingBtn] = useState<GbcButton | null>(null);
+
+  const activeFullscreen = isFullscreen && Boolean(loadedBookId);
+
+  useEffect(() => {
+    if (!activeFullscreen) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.code === 'Escape') {
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [activeFullscreen]);
 
   const dragStateRef = useRef<{
     widget: ControlWidgetId;
@@ -321,8 +335,10 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
   });
 
   return (
-    <div className={`handheld-stage ${isZoomed ? 'is-zoomed' : 'is-shelf-view'}`}>
-      {/* Outer Bezel Utility Bar (Eject, Customize Controls, Turbo, LCD) */}
+    <div
+      className={`handheld-stage ${isZoomed ? 'is-zoomed' : 'is-shelf-view'} ${activeFullscreen ? 'is-fullscreen' : ''}`}
+    >
+      {/* Outer Bezel Utility Bar (Eject, Full Screen, Customize Controls, Turbo, LCD) */}
       <div className="bezel-utility-bar" role="toolbar" aria-label="Handheld Console Controls">
         {isZoomed || loadedBookId ? (
           <button
@@ -331,6 +347,7 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
             className="bezel-chip-btn is-eject"
             onClick={() => {
               setCustomizing(false);
+              setIsFullscreen(false);
               onEject();
             }}
           >
@@ -349,18 +366,36 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
           </button>
         )}
 
-        <button
-          id="customize-controls-btn"
-          type="button"
-          className={`bezel-chip-btn ${customizing ? 'is-active' : ''}`}
-          onClick={() => {
-            setRebindingBtn(null);
-            setCustomizing((v) => !v);
-          }}
-        >
-          <LayoutMoveIcon size={14} />
-          <span>{customizing ? 'Done Customizing' : 'Customize Layout'}</span>
-        </button>
+        {(isZoomed || loadedBookId) && (
+          <button
+            id="fullscreen-toggle-btn"
+            type="button"
+            className={`bezel-chip-btn ${activeFullscreen ? 'is-active' : ''}`}
+            onClick={() => {
+              setCustomizing(false);
+              setIsFullscreen((v) => !v);
+            }}
+            title={activeFullscreen ? 'Exit Full Screen (Esc)' : 'Expand Game to Fill Screen'}
+          >
+            <FullscreenIcon size={13} active={activeFullscreen} />
+            <span>{activeFullscreen ? 'Exit Full' : 'Full Screen'}</span>
+          </button>
+        )}
+
+        {!activeFullscreen && (
+          <button
+            id="customize-controls-btn"
+            type="button"
+            className={`bezel-chip-btn ${customizing ? 'is-active' : ''}`}
+            onClick={() => {
+              setRebindingBtn(null);
+              setCustomizing((v) => !v);
+            }}
+          >
+            <LayoutMoveIcon size={14} />
+            <span>{customizing ? 'Done Customizing' : 'Customize Layout'}</span>
+          </button>
+        )}
 
         <button
           id="bezel-turbo-btn"
@@ -378,7 +413,7 @@ export const HandheldConsole: React.FC<HandheldConsoleProps> = ({
           type="button"
           className="bezel-chip-btn"
           onClick={onToggleLcd}
-          title="Switch between Authentic GBC LCD Grid and Sharp Pixel mode"
+          title="Switch between Sharp Pixel mode and Authentic GBC LCD Grid"
         >
           <span>{lcdMode === 'lcd' ? 'LCD' : 'Sharp'}</span>
         </button>

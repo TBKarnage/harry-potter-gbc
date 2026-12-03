@@ -270,21 +270,23 @@ export function calculateSpellDamage(
   }
 
   const basePower = spell.powers[tier - 1] ?? spell.powers[0];
-  const raw = basePower + Math.round(casterStats.atk * 0.9);
+  // Balanced GBC RPG scaling: starter Flipendo Uno deals ~11-17 DMG (2-3 hits on early mobs),
+  // while Duo/Tria and higher ATK scale smoothly for mid/late-game bosses.
+  const raw = Math.round(basePower * 0.4 + casterStats.atk * 0.32);
   const effDef = enemyDefReduced ? Math.floor(enemy.def * 0.55) : enemy.def;
-  let dmg = Math.max(4, raw - Math.floor(effDef * 0.55));
+  let dmg = Math.max(3, raw - Math.floor(effDef * 0.65));
 
   const isWeakness = enemy.weaknesses.includes(spell.element);
   const isResisted = Boolean(enemy.resistances?.includes(spell.element));
 
   if (isWeakness) {
-    dmg = Math.round(dmg * 1.85);
+    dmg = Math.round(dmg * 1.3);
   } else if (isResisted) {
-    dmg = Math.max(2, Math.round(dmg * 0.58));
+    dmg = Math.max(2, Math.round(dmg * 0.6));
   }
 
   if (magicBoostActive) {
-    dmg = Math.round(dmg * 1.35);
+    dmg = Math.round(dmg * 1.3);
   }
 
   return { damage: dmg, isWeakness, isResisted, blockedByScales: false };

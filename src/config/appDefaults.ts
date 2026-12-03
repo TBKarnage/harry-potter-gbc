@@ -30,7 +30,7 @@ const env = (import.meta as unknown as { env?: Record<string, string | undefined
 export const APP_DEFAULT_SETTINGS: AppSettings = {
   soundEnabled: env.VITE_SOUND_ENABLED !== 'false',
   hapticsEnabled: env.VITE_HAPTICS_ENABLED !== 'false',
-  lcdMode: 'lcd',
+  lcdMode: 'sharp',
   turboEnabled: false,
   shellTheme: 'atomic-purple',
   unlockAllMinigames: env.VITE_UNLOCK_ALL_MINIGAMES === 'true',
